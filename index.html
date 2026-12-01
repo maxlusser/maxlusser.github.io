@@ -434,7 +434,8 @@ $('abt').textContent=g.dataset.t;$('abm').textContent=g.dataset.m;
 var np=g.querySelectorAll('.gi').length,nv=g.querySelectorAll('.vi').length;
 $('jph').hidden=!nv;$('jvd').hidden=!nv;$('jph').textContent='Photos ('+np+')';$('jvd').textContent='Videos ('+nv+')';
 sub.textContent='Tap a photo to view it full size.';
-g.classList.remove('in');void g.offsetWidth;g.classList.add('in');W.scrollIntoView({behavior:BH});}
+g.classList.remove('in');void g.offsetWidth;g.classList.add('in');goTo(matchMedia('(max-width:860px)').matches?$('ph-'+k):ab);}
+function goTo(t){if(!t){W.scrollIntoView({behavior:BH});return}var h=document.querySelector('header'),off=(h&&getComputedStyle(h).position!=='static'?h.offsetHeight:0)+10;window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-off,behavior:BH})}
 function closeAlbum(){if(lb.classList.contains('on'))hideNow();if(open)open.hidden=true;open=null;ab.hidden=true;alb.hidden=false;sub.textContent=SUB;W.scrollIntoView({behavior:BH});}
 $('back').addEventListener('click',function(){if(H&&history.state&&history.state.a)history.back();else closeAlbum()});
 $('jph').addEventListener('click',function(){if(open)$('ph-'+open.id.slice(2)).scrollIntoView({behavior:BH})});
