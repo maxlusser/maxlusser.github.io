@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Maximilian Lusser — club and event photography, Boston.">
+<title>Maximilian’s Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2efe9;--fg:#15130f;--mut:#6b665c;--acc:#d9381e;--card:#e4dfd5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0d0b;--fg:#f2efe9;--mut:#8f897d;--acc:#ff5a3c;--card:#1a1814}}
+:root[data-theme="dark"]{--bg:#0e0d0b;--fg:#f2efe9;--mut:#8f897d;--acc:#ff5a3c;--card:#1a1814}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Space Mono',ui-monospace,monospace;font-size:14px;line-height:1.6}
+.serif{font-family:'Fraunces',Georgia,serif;font-weight:300}
+header{position:sticky;top:env(safe-area-inset-top,0px);display:flex;justify-content:space-between;padding:14px 5vw;background:var(--bg);z-index:5;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+header a{color:var(--fg);text-decoration:none;margin-left:20px}
+header a:hover{color:var(--acc)}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;padding:0 5vw;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(48px,13vw,190px);line-height:.9;margin:0;letter-spacing:-.03em}
+.hero h1 em{color:var(--acc)}
+.hero p{max-width:46ch;color:var(--mut);margin-top:28px}
+.vf{position:absolute;inset:4vh 3vw;border:1px solid var(--mut);opacity:.35;pointer-events:none}
+.vf::before,.vf::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--acc)}
+.vf::before{top:-2px;left:-2px;border-right:0;border-bottom:0}.vf::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.rec{position:absolute;top:7vh;right:5vw;color:var(--acc);font-size:12px;letter-spacing:.2em;animation:b 1.2s steps(2) infinite}
+@keyframes b{50%{opacity:0}}
+section{padding:90px 5vw}
+h2{font-size:clamp(30px,5vw,64px);margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0 0 40px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.f{position:relative;background:var(--card);overflow:hidden;min-height:240px;border-radius:2px;display:flex;align-items:flex-end}
+.f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.f .bg{position:absolute;inset:0;transition:transform .6s}
+.f:hover .bg{transform:scale(1.08)}
+.f .cap{position:relative;padding:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;width:100%;display:flex;justify-content:space-between;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff}
+.f .hint{position:absolute;top:12px;left:14px;font-size:11px;color:#fff;opacity:.8;mix-blend-mode:difference}
+.a{grid-column:span 7;min-height:420px}.b{grid-column:span 5}.c{grid-column:span 4}.d{grid-column:span 4}.e{grid-column:span 4}.g{grid-column:span 8}.h{grid-column:span 4}
+@media(max-width:720px){.grid>*{grid-column:span 12!important;min-height:260px}}
+.g1{background:radial-gradient(circle at 30% 30%,#ff5a3c,transparent 55%),linear-gradient(135deg,#1c1b3a,#6c2a3a)}
+.g2{background:linear-gradient(160deg,#f4d58d,#c9593d 60%,#2b1d2f)}
+.g3{background:conic-gradient(from 200deg at 50% 60%,#0b3c49,#4aa3a2,#f2e9d0,#0b3c49)}
+.g4{background:repeating-linear-gradient(90deg,#222 0 6px,#2d2d2d 6px 12px),#222;filter:contrast(1.2)}
+.g5{background:radial-gradient(ellipse at 70% 20%,#fff3,transparent 50%),linear-gradient(200deg,#34495e,#0d1b2a)}
+.g6{background:radial-gradient(circle at 50% 50%,#ffd166,#ef476f 40%,#073b4c 80%)}
+.g7{background:linear-gradient(90deg,#3a3a3a,#e8e1d3 50%,#3a3a3a)}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}.about .f{min-height:520px}.about p{font-size:16px;max-width:52ch}.rig{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}.cam .f{min-height:0;aspect-ratio:4/3}.cam .f img{object-fit:contain!important;object-position:50% 50%!important;padding:10%!important}.cam b{display:block;font-size:18px;margin:14px 0 4px}.cam p{color:var(--mut);margin:0}.num{color:var(--acc)}@media(max-width:720px){.about{grid-template-columns:1fr}.about .f{min-height:380px}}
+.kit div{border-top:2px solid var(--acc);padding:14px 0}
+.kit b{display:block;font-size:16px;margin-bottom:4px}
+.kit span{color:var(--mut)}
+.strip{white-space:nowrap;overflow:hidden;border-block:1px solid var(--mut);padding:14px 0;font-size:20px}
+.strip div{display:inline-block;animation:m 28s linear infinite}
+@keyframes m{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip div,.rec{animation:none}}
+.cta{display:inline-block;margin-top:20px;padding:16px 28px;background:var(--acc);color:#fff;text-decoration:none;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+footer{padding:30px 5vw;color:var(--mut);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.tip{color:var(--mut);font-size:11px;margin-top:14px}
+
+.about{align-items:start;gap:clamp(28px,5vw,64px)}
+.about>.f{min-height:0;aspect-ratio:4/5}
+.about>div:last-child>p.serif{border-top:2px solid var(--acc);padding-top:18px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(36px,6vw,64px)}
+.trio .f{min-height:0;aspect-ratio:3/4}
+@media(max-width:720px){.trio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px}.trio .f{flex:0 0 78%;scroll-snap-align:start}}
+</style>
+</head>
+<body>
+<header><span>MAXIMILIAN LUSSER</span><nav><a href="#work">Work</a><a href="#about">About</a><a href="#kit">Gear</a><a href="#contact">Contact</a></nav></header>
+
+<div class="hero">
+<div class="vf"></div><div class="rec">● REC</div>
+<h1 class="serif">Nightlife &amp; events,<br><em>Boston.</em></h1>
+<p>Photo and video for clubs, artists and events.</p>
+</div>
+
+<div class="strip serif" aria-hidden="true"><div>Clubs ✦ Events ✦ Artists ✦ Photo ✦ Video ✦ Boston ✦ Clubs ✦ Events ✦ Artists ✦ Photo ✦ Video ✦ Boston ✦&nbsp;</div></div>
+
+<section id="work">
+<style>
+/* Albums, simple and clean: big covers with the title underneath, an even grid,
+   and each opened album split into a Photos section and a Videos section. */
+.alb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px;margin-top:8px;align-items:start}
+.ac{display:block;width:100%;padding:0;border:0;background:none;color:var(--fg);font:inherit;cursor:pointer;text-align:left}
+.ac .im{display:block;overflow:hidden;aspect-ratio:3/2;background:var(--card);border-radius:2px}
+.ac img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.ac:hover img{transform:scale(1.035)}
+.ac:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.ac .t{display:flex;flex-direction:column;gap:6px;padding-top:14px}
+.ac h3{margin:0;font-size:clamp(22px,2.4vw,30px);font-weight:400;line-height:1.15;transition:color .25s}
+.ac:hover h3{color:var(--acc)}
+.ac .m{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:720px){.alb{grid-template-columns:minmax(0,1fr);gap:36px}}
+.ab{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin:0 0 26px;padding-bottom:18px;border-bottom:1px solid var(--mut)}
+.ab button{background:none;border:1px solid currentColor;color:inherit;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;cursor:pointer;min-height:40px}
+.ab button:hover{background:var(--fg);color:var(--bg)}
+.ab .hd{flex:1 1 280px}
+.ab h3{margin:0;font-size:clamp(26px,3.4vw,40px);font-weight:400;line-height:1.1}
+.ab .m{display:block;margin-top:4px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.ab .jp{display:flex;gap:8px}
+.ab .jp button[hidden]{display:none}
+.gal[hidden],.alb[hidden],.ab[hidden]{display:none}
+.gal.in{animation:gin .45s ease-out}
+@keyframes gin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 16px;scroll-margin-top:70px}
+.sh h4{margin:0;font-size:22px;font-weight:400}
+.sh span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.ph{columns:3 260px;column-gap:12px}
+.gi{display:block;width:100%;padding:0;border:0;margin:0 0 12px;break-inside:avoid;background:var(--card);cursor:zoom-in;overflow:hidden;border-radius:2px}
+.gi img{display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.gi:hover img{transform:scale(1.03)}
+.gi:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.vd{margin-top:56px}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.vi{margin:0}
+.vi video{display:block;width:100%;aspect-ratio:4/3;background:#000;border-radius:2px;object-fit:contain}
+#lb{position:fixed;inset:0;background:#0b0a08;display:none;align-items:center;justify-content:center;z-index:50;padding:calc(64px + env(safe-area-inset-top,0px)) 72px 24px;flex-direction:column;gap:14px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;transition:opacity .2s}
+#lb img.ld{opacity:0}
+#lb p{margin:0;color:#d8d3c8;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+#lb button{background:none;border:1px solid #777;color:#fff;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;cursor:pointer;min-height:44px}
+#lb button:hover{border-color:#fff}
+#lbx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:18px}
+#lb .nv{position:absolute;top:50%;transform:translateY(-50%);min-width:48px;font-size:18px}
+#lbp{left:14px}#lbn{right:14px}
+@media(max-width:720px){#lb{padding:calc(64px + env(safe-area-inset-top,0px)) 8px 20px}#lb .nv{top:auto;bottom:16px;transform:none}#lb p{margin-bottom:56px}}
+@media(prefers-reduced-motion:reduce){.gal.in{animation:none}.ac img,.gi img{transition:none}}
+</style>
+<h2 class="serif">Work</h2>
+<p class="sub" id="wsub">Recent events.</p>
+<div class="alb" id="alb">
+<button class="ac" type="button" data-a="dyg" aria-label="Open album: Ruze &amp; George at Province 44, 11/22/2026"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">Ruze &amp; George</h3><span class="m">Province 44 · 11/22/2026 · 39 photos</span></span></button>
+<button class="ac" type="button" data-a="hsp" aria-label="Open album: MOJO x High Street Place"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">MOJO x High Street Place</h3><span class="m">Boston · 10/31/2026 · 11 photos</span></span></button>
+<button class="ac" type="button" data-a="p44" aria-label="Open album: Province 44, not artist approved"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">Province 44</h3><span class="m">Boston · Not artist approved · 19 photos · 1 video</span></span></button>
+<button class="ac" type="button" data-a="bs2" aria-label="Open album: BSMNT, 09/11"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">BSMNT</h3><span class="m">Boston · 09/11/2026 · 8 photos · 1 video</span></span></button>
+<button class="ac" type="button" data-a="sjb" aria-label="Open album: Sojuba x MOJO"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">Sojuba x MOJO</h3><span class="m">Boston · 08/08/2026 · 15 photos</span></span></button>
+<button class="ac" type="button" data-a="vbs" aria-label="Open album: View Boston x Sunsetviews"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">View Boston x Sunsetviews</h3><span class="m">Boston · 06/27/2026 · 14 photos · 3 videos</span></span></button>
+<button class="ac" type="button" data-a="cln" aria-label="Open album: Boat Cruise Boston x Cloonee"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">Boat Cruise Boston x Cloonee</h3><span class="m">Boston · 05/30/2026 · 26 photos</span></span></button>
+<button class="ac" type="button" data-a="bcb" aria-label="Open album: Boat Cruise Boston x Joyanonymous"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">Boat Cruise Boston x Joyanonymous</h3><span class="m">Boston · 05/20/2026 · 19 photos</span></span></button>
+<button class="ac" type="button" data-a="clk" aria-label="Open album: MOJO x The Clock Tavern, Boston"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">MOJO x The Clock Tavern</h3><span class="m">Boston · 04/18/2026 · 31 photos</span></span></button>
+<button class="ac" type="button" data-a="bos" aria-label="Open album: BSMNT, Boston"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">BSMNT</h3><span class="m">Boston · 03/27/2026 · for Mmangione and Jake Jordan · 13 photos</span></span></button>
+<button class="ac" type="button" data-a="nyc" aria-label="Open album: Unveiled, New York"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">Unveiled</h3><span class="m">New York · 03/27/2026 · for Mmangione · 17 photos</span></span></button>
+</div>
+<div class="ab" id="ab" hidden><button type="button" id="back">← All albums</button><div class="hd"><h3 class="serif" id="abt"></h3><span class="m" id="abm"></span></div><div class="jp"><button type="button" id="jph">Photos</button><button type="button" id="jvd">Videos</button></div></div>
+<div class="gal" id="g-nyc" data-t="Unveiled" data-m="New York · 03/27/2026 · for Mmangione" data-cap="Unveiled NYC · 03/27/2026" data-cover="11" hidden>
+<div class="sh" id="ph-nyc"><h4 class="serif">Photos</h4><span>17</span></div>
+<div class="ph">
+<button class="gi" type="button" aria-label="Open photo 1"><img decoding="async" src="img/nyc-01.jpg" alt="Man in a dark jacket and white tee standing in a dark hallway, lit by flash" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 2"><img decoding="async" src="img/nyc-02.jpg" alt="Man walking past a glowing V sign and a velvet rope at a night entrance" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 3"><img decoding="async" src="img/nyc-03.jpg" alt="Guest drinking a beer on a green velvet booth under hanging plants" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 4"><img decoding="async" src="img/nyc-04.jpg" alt="Red-lit lounge with velvet seating, candles and guests laughing" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 5"><img decoding="async" src="img/nyc-05.jpg" alt="DJ in profile at the decks under a red exit sign" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 6"><img decoding="async" src="img/nyc-06.jpg" alt="Dim red bar with mirrored shelves and a glowing light panel" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 7"><img decoding="async" src="img/nyc-07.jpg" alt="DJ at the decks in low light, hands on the mixer" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 8"><img decoding="async" src="img/nyc-08.jpg" alt="Silhouette of a DJ facing the crowd, decks glowing in red haze" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 9"><img decoding="async" src="img/nyc-09.jpg" alt="Woman smiling at the camera with a drink, a man behind her" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 10"><img decoding="async" src="img/nyc-10.jpg" alt="Man leaning over the decks while another person watches from across the booth" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 11"><img decoding="async" src="img/nyc-11.jpg" alt="Man standing beside a circular DJ booth under hanging greenery" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 12"><img decoding="async" src="img/nyc-12.jpg" alt="DJ booth washed in purple and red beams, a person facing it" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 13"><img decoding="async" src="img/nyc-13.jpg" alt="View of the decks through hanging leaves" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 14"><img decoding="async" src="img/nyc-14.jpg" alt="Mirror-ball reflection of the DJ booth in red and blue light" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 15"><img decoding="async" src="img/nyc-15.jpg" alt="DJ with headphones mixing, a guest smiling behind him" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 16"><img decoding="async" src="img/nyc-16.jpg" alt="Lit billboard over a New York street at night, yellow taxis in front" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 17"><img decoding="async" src="img/nyc-17.jpg" alt="Mirrored cowboy boots hung over a Saloon Dance Hall sign" loading="lazy"></button>
+</div>
+</div>
+<div class="gal" id="g-bos" data-t="BSMNT" data-m="Boston · 03/27/2026 · for Mmangione and Jake Jordan" data-cap="BSMNT Boston · 03/27/2026" data-cover="9" hidden>
+<div class="sh" id="ph-bos"><h4 class="serif">Photos</h4><span>13</span></div>
+<div class="ph">
+<button class="gi" type="button" aria-label="Open photo 1"><img decoding="async" src="img/bos-01.jpg" alt="DJ seen from behind at the decks under a red LED ceiling" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 2"><img decoding="async" src="img/bos-02.jpg" alt="Close crop of a white tee beside the mixer and red LED lights" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 3"><img decoding="async" src="img/bos-03.jpg" alt="DJ mixing at the decks with red LED lights behind" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 4"><img decoding="async" src="img/bos-04.jpg" alt="DJ looking up from the decks, lit by flash" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 5"><img decoding="async" src="img/bos-05.jpg" alt="DJ mixing with motion blur and warm light streaks" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 6"><img decoding="async" src="img/bos-06.jpg" alt="DJ at the decks in the dark with a dancer in red light in the foreground" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 7"><img decoding="async" src="img/bos-07.jpg" alt="DJ looking up with long-exposure light trails across the decks" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 8"><img decoding="async" src="img/bos-08.jpg" alt="High angle over a DJ&#x27;s shoulder to the decks and a dancing crowd in red light" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 9"><img decoding="async" src="img/bos-09.jpg" alt="Bearded DJ leaning over the decks in red light" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 10"><img decoding="async" src="img/bos-10.jpg" alt="DJ in a blue-lit booth with the crowd behind" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 11"><img decoding="async" src="img/bos-11.jpg" alt="Two guys in the crowd, one in a Mojo Boston Music Festival cap covering his face" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 12"><img decoding="async" src="img/bos-12.jpg" alt="DJ shielding his eyes with friends behind him and light trails across the decks" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 13"><img decoding="async" src="img/bos-13.jpg" alt="DJ smiling at the decks with motion blur and a crowd dancing behind" loading="lazy"></button>
+</div>
+</div>
+<div class="gal" id="g-clk" data-t="MOJO x The Clock Tavern" data-m="Boston · 04/18/2026" data-cap="MOJO x The Clock Tavern · 04/18/2026" data-cover="25" hidden>
+<div class="sh" id="ph-clk"><h4 class="serif">Photos</h4><span>31</span></div>
+<div class="ph">
+<button class="gi" type="button" aria-label="Open photo 1"><img decoding="async" src="img/clk-01.jpg" alt="Clock Tavern storefront on West Broadway with a MOJO Boston Music Festival banner and three guys outside" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 2"><img decoding="async" src="img/clk-02.jpg" alt="Bar interior with chandeliers, a framed flag and MOJO festival banners under blue light" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 3"><img decoding="async" src="img/clk-03.jpg" alt="MOJO caps, stickers and festival posters laid out on a table" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 4"><img decoding="async" src="img/clk-04.jpg" alt="Two guys playing chess at the bar under neon and tap handles" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 5"><img decoding="async" src="img/clk-05.jpg" alt="DJ in a white tee reaching across the controller behind the bar" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 6"><img decoding="async" src="img/clk-06.jpg" alt="Two guests in colorful outfits, one in light-up goggles, under chandeliers and disco ball light" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 7"><img decoding="async" src="img/clk-07.jpg" alt="Guest tipping his head back while a water bottle is squirted into his mouth" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 8"><img decoding="async" src="img/clk-08.jpg" alt="High angle over a packed bar under a glittering chandelier" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 9"><img decoding="async" src="img/clk-09.jpg" alt="Row of guests in hockey helmets taking shots off a hockey stick at the bar" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 10"><img decoding="async" src="img/clk-10.jpg" alt="DJ in a cap and headphones at the controller with a bartender beside him" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 11"><img decoding="async" src="img/clk-11.jpg" alt="Packed bar from above with the DJ behind the bar and chandeliers overhead" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 12"><img decoding="async" src="img/clk-12.jpg" alt="Crowd at the bar from above, DJ behind the counter and a chandelier in the foreground" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 13"><img decoding="async" src="img/clk-13.jpg" alt="Two guys in white tees behind the decks, one in a cap looking down" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 14"><img decoding="async" src="img/clk-14.jpg" alt="Two DJs behind the bar, one with both arms raised" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 15"><img decoding="async" src="img/clk-15.jpg" alt="Disco ball and chandeliers over a crowd, a DJ in the foreground blurred" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 16"><img decoding="async" src="img/clk-16.jpg" alt="Two guys in hockey helmets pointing at the camera behind the bar" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 17"><img decoding="async" src="img/clk-17.jpg" alt="Guest laughing in a mirrored disco-ball helmet and shades" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 18"><img decoding="async" src="img/clk-18.jpg" alt="Two guys in disco-ball helmets laughing together" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 19"><img decoding="async" src="img/clk-19.jpg" alt="Two DJs in mirrored helmets at the controller under a neon Lite sign" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 20"><img decoding="async" src="img/clk-20.jpg" alt="Guest in a hockey helmet with a slogan tee, looking off to the side" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 21"><img decoding="async" src="img/clk-21.jpg" alt="Guest holding a MOJO Real Good Local Music cap in front of his face, a friend beside him with a can" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 22"><img decoding="async" src="img/clk-22.jpg" alt="Crowd under chandeliers and a blue-lit ceiling with hands in the air" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 23"><img decoding="async" src="img/clk-23.jpg" alt="DJ in a racing-style jacket at the controller, a guy glancing away behind her" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 24"><img decoding="async" src="img/clk-24.jpg" alt="Two guests dancing and laughing, one in a Local Mojo cap and one in red-tinted glasses" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 25"><img decoding="async" src="img/clk-25.jpg" alt="Two friends drinking from cans, one in a Clock cap and one in a MOJO cap" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 26"><img decoding="async" src="img/clk-26.jpg" alt="Blurred green neon sign glowing in the dark bar" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 27"><img decoding="async" src="img/clk-27.jpg" alt="Four friends smiling in hockey helmets" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 28"><img decoding="async" src="img/clk-28.jpg" alt="Four friends in hockey helmets holding a shot ski with a motion-blur streak" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 29"><img decoding="async" src="img/clk-29.jpg" alt="DJs at the controller in a swirl of motion blur and neon light" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 30"><img decoding="async" src="img/clk-30.jpg" alt="DJ in a bucket hat at the controller with a friend and a laughing guest in a kitchen" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 31"><img decoding="async" src="img/clk-31.jpg" alt="House-party kitchen with a DJ at the controller on the counter and guests around him" loading="lazy"></button>
+</div>
+</div>
+<div class="gal" id="g-bcb" data-t="Boat Cruise Boston x Joyanonymous" data-m="Boston · 05/20/2026" data-cap="Boat Cruise Boston x Joyanonymous · 05/20/2026" data-cover="14" hidden>
+<div class="sh" id="ph-bcb"><h4 class="serif">Photos</h4><span>19</span></div>
+<div class="ph">
+<button class="gi" type="button" aria-label="Open photo 1"><img decoding="async" src="img/bcb-01.jpg" alt="Two guests chatting on the deck under the Boat Cruise Boston neon sign, one in a College tank and backwards cap" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 2"><img decoding="async" src="img/bcb-02.jpg" alt="Guests signing a birthday shirt with markers on the deck" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 3"><img decoding="async" src="img/bcb-03.jpg" alt="Back of a red Event Staff jacket with the crowd out of focus ahead" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 4"><img decoding="async" src="img/bcb-04.jpg" alt="Man in a bandana and round sunglasses holding an Insta360 camera on a selfie stick" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 5"><img decoding="async" src="img/bcb-05.jpg" alt="Two friends smiling in Boat Cruise Boston hoodies and caps" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 6"><img decoding="async" src="img/bcb-06.jpg" alt="American flag flying over the harbor with a plane and the Boston skyline at dusk" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 7"><img decoding="async" src="img/bcb-07.jpg" alt="DJ in silhouette at the decks on the upper deck with a sailboat on the water behind" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 8"><img decoding="async" src="img/bcb-08.jpg" alt="Two people at the decks in silhouette against the harbor at sunset, the crowd below" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 9"><img decoding="async" src="img/bcb-09.jpg" alt="Man in an orange beanie and sunglasses beside the sound mixer and a pink neon flamingo" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 10"><img decoding="async" src="img/bcb-10.jpg" alt="Sailboat on the harbor with the Boston skyline at sunset" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 11"><img decoding="async" src="img/bcb-11.jpg" alt="Teal Boat Cruise Boston neon sign on the upper deck" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 12"><img decoding="async" src="img/bcb-12.jpg" alt="Sun setting behind the Boston skyline over the dark harbor" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 13"><img decoding="async" src="img/bcb-13.jpg" alt="Hands raised in the crowd at dusk, the lit DJ deck on the right" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 14"><img decoding="async" src="img/bcb-14.jpg" alt="Man holding up a camera to film the crowd at sunset" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 15"><img decoding="async" src="img/bcb-15.jpg" alt="Boat Cruise Boston neon sign with red and purple stage lights" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 16"><img decoding="async" src="img/bcb-16.jpg" alt="Crowd dancing on deck at night, one guy pointing up" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 17"><img decoding="async" src="img/bcb-17.jpg" alt="Guest in sunglasses grinning with both hands up to the camera" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 18"><img decoding="async" src="img/bcb-18.jpg" alt="Back of a guest in a black spider-web shirt on the dark deck" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 19"><img decoding="async" src="img/bcb-19.jpg" alt="Man in a Boat Cruise Boston hoodie and a bandana walking across the lower deck" loading="lazy"></button>
+</div>
+</div>
+<div class="gal" id="g-cln" data-t="Boat Cruise Boston x Cloonee" data-m="Boston · 05/30/2026" data-cap="Boat Cruise Boston x Cloonee · 05/30/2026" data-cover="22" hidden>
+<div class="sh" id="ph-cln"><h4 class="serif">Photos</h4><span>26</span></div>
+<div class="ph">
+<button class="gi" type="button" aria-label="Open photo 1"><img decoding="async" src="img/cln-01.jpg" alt="Airplane in silhouette beside the ship&#x27;s A-frame mast against a deep blue sunset sky" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 2"><img decoding="async" src="img/cln-02.jpg" alt="Jet passing through the mast frame in golden light above the silhouetted crowd" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 3"><img decoding="async" src="img/cln-03.jpg" alt="Close-up of a yellow cap with a white logo, hand tipping the brim" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 4"><img decoding="async" src="img/cln-04.jpg" alt="Guest in a plaid flat cap, sunglasses and a Boston band tee, arms raised in the crowd" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 5"><img decoding="async" src="img/cln-05.jpg" alt="Woman in sunglasses tipping a Boat Cruise Boston cap" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 6"><img decoding="async" src="img/cln-06.jpg" alt="Tight portrait of a man in sunglasses and a Boat Cruise Boston cap" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 7"><img decoding="async" src="img/cln-07.jpg" alt="Sun setting behind a steel bridge, reflected on the harbor" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 8"><img decoding="async" src="img/cln-08.jpg" alt="DJ at the decks in low golden light with the harbor behind" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 9"><img decoding="async" src="img/cln-09.jpg" alt="Guest in a patterned bucket hat, scarf and colorful jacket on the lower deck" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 10"><img decoding="async" src="img/cln-10.jpg" alt="Three guests in colorful faux-fur coats and a metallic puffer, drinks in hand" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 11"><img decoding="async" src="img/cln-11.jpg" alt="Man shading his eyes in a black and white racing jacket, bridge behind him" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 12"><img decoding="async" src="img/cln-12.jpg" alt="Guest shooting on a film camera against a blue sky, yellow wristband" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 13"><img decoding="async" src="img/cln-13.jpg" alt="Two guests posing in the crowd, one in a Boat Cruise Boston cap and one in a bucket hat" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 14"><img decoding="async" src="img/cln-14.jpg" alt="Guest in a striped hooded jacket with a chicken tender in his mouth, waffle fries in hand" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 15"><img decoding="async" src="img/cln-15.jpg" alt="Guest in a striped hood mid-bite of waffle fries, eyes rolled up" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 16"><img decoding="async" src="img/cln-16.jpg" alt="Slow-shutter blur of the lower deck under an amber light and speaker" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 17"><img decoding="async" src="img/cln-17.jpg" alt="Smiling guest in sunglasses and a Boat Cruise Boston cap at dusk, stage lights behind" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 18"><img decoding="async" src="img/cln-18.jpg" alt="The DJ stage with the neon Boat Cruise Boston sign under a bridge at dusk" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 19"><img decoding="async" src="img/cln-19.jpg" alt="Motion-blurred grin in silver sunglasses and a Boat Cruise Boston cap, shaka sign in foreground" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 20"><img decoding="async" src="img/cln-20.jpg" alt="Back of a guest in glowing green embroidered jacket and shorts in the dark" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 21"><img decoding="async" src="img/cln-21.jpg" alt="Neon Boat Cruise Boston sign and red stage lights above the night crowd" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 22"><img decoding="async" src="img/cln-22.jpg" alt="Back of a guest in a light-blue striped Hellbent jersey and a Boat Cruise Boston cap" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 23"><img decoding="async" src="img/cln-23.jpg" alt="Red stage smoke and the neon sign above a crowd of raised hands" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 24"><img decoding="async" src="img/cln-24.jpg" alt="Empty upper deck after the party, cans scattered, neon sign glowing at the far end" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 25"><img decoding="async" src="img/cln-25.jpg" alt="State police in reflective jackets directing guests on the sidewalk at night" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 26"><img decoding="async" src="img/cln-26.jpg" alt="State police sergeant holding a glow wand at a night crosswalk" loading="lazy"></button>
+</div>
+</div>
+<div class="gal" id="g-vbs" data-t="View Boston x Sunsetviews" data-m="Boston · 06/27/2026 · for Mmangione, Charleybacker, and mob.music" data-cap="View Boston x Sunsetviews · 06/27/2026" data-cover="9" hidden>
+<div class="sh" id="ph-vbs"><h4 class="serif">Photos</h4><span>14</span></div>
+<div class="ph">
+<button class="gi" type="button" aria-label="Open photo 1"><img decoding="async" src="img/vbs-01.jpg" alt="DJ at the decks at dusk with the Boston skyline and the Hancock tower behind him" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 2"><img decoding="async" src="img/vbs-02.jpg" alt="DJ in a denim jacket mid-mix against a dusk sky" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 3"><img decoding="async" src="img/vbs-03.jpg" alt="DJ at rooftop decks beside a glass railing, the river and city below heavy clouds" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 4"><img decoding="async" src="img/vbs-04.jpg" alt="Blurred guest in a palm-print shirt carrying two drinks through the crowd" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 5"><img decoding="async" src="img/vbs-05.jpg" alt="DJ with headphones around his neck and tattooed arms working the decks in the dark" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 6"><img decoding="async" src="img/vbs-06.jpg" alt="DJ in a white cap leaning over the decks while the crowd dances" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 7"><img decoding="async" src="img/vbs-07.jpg" alt="Packed rooftop crowd facing the DJ at night" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 8"><img decoding="async" src="img/vbs-08.jpg" alt="Wide shot of the rooftop crowd at night with city lights streaking behind" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 9"><img decoding="async" src="img/vbs-09.jpg" alt="DJ in an Adidas World Cup tee playing to a crowd of dancing guests" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 10"><img decoding="async" src="img/vbs-10.jpg" alt="DJ pointing both arms up to the crowd, warm orange light all around" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 11"><img decoding="async" src="img/vbs-11.jpg" alt="Motion-blurred DJ in a Cisco Brewers cap beside the decks, the crowd glowing amber" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 12"><img decoding="async" src="img/vbs-12.jpg" alt="Back of the DJ facing a crowd lit orange, haze overhead" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 13"><img decoding="async" src="img/vbs-13.jpg" alt="Fog burst beside the DJ booth with the crowd behind" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 14"><img decoding="async" src="img/vbs-14.jpg" alt="DJ in a denim jacket looking down at a phone in his hand" loading="lazy"></button>
+</div>
+<div class="vd"><div class="sh" id="vd-vbs"><h4 class="serif">Videos</h4><span>3</span></div><div class="vg">
+<div class="vi"><video controls preload="none" playsinline poster="clips/p1.jpg" src="clips/c1.mp4"></video></div>
+<div class="vi"><video controls preload="none" playsinline poster="clips/p2.jpg" src="clips/c2.mp4"></video></div>
+<div class="vi"><video controls preload="none" playsinline poster="clips/p3.jpg" src="clips/c3.mp4"></video></div>
+</div></div>
+</div>
+<div class="gal" id="g-sjb" data-t="Sojuba x MOJO" data-m="Boston · 08/08/2026" data-cap="Sojuba x MOJO · 08/08/2026" data-cover="10" hidden>
+<div class="sh" id="ph-sjb"><h4 class="serif">Photos</h4><span>15</span></div>
+<div class="ph">
+<button class="gi" type="button" aria-label="Open photo 1"><img decoding="async" src="img/sjb-01.jpg" alt="DJ booth under the MOJO neon sign with Fenway Park behind and guests smiling on the deck" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 2"><img decoding="async" src="img/sjb-02.jpg" alt="DJ in a Red Sox jersey looking up from the mixer, Fenway light tower behind him" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 3"><img decoding="async" src="img/sjb-03.jpg" alt="Close-up of a DJ in a Red Sox jersey and sunglasses working the mixer" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 4"><img decoding="async" src="img/sjb-04.jpg" alt="Two DJs side by side at the decks, one in a Local Mojo cap, one sipping a drink, graffiti wall behind" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 5"><img decoding="async" src="img/sjb-05.jpg" alt="DJ in a cream shirt and headphones gesturing at the decks beside a speaker stack" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 6"><img decoding="async" src="img/sjb-06.jpg" alt="Motion-blurred DJ in a cream shirt over the mixer at golden hour" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 7"><img decoding="async" src="img/sjb-07.jpg" alt="Guest in a white linen shirt drinking a gin and tonic with a Yashica twin-lens camera around his neck" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 8"><img decoding="async" src="img/sjb-08.jpg" alt="Man in a linen shirt peering into a Yashica twin-lens camera, a Nikon on his strap" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 9"><img decoding="async" src="img/sjb-09.jpg" alt="Crowd gathered under the MOJO neon sign at dusk, a guest filming the DJ" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 10"><img decoding="async" src="img/sjb-10.jpg" alt="The MOJO neon sign above the crowd through a haze of smoke" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 11"><img decoding="async" src="img/sjb-11.jpg" alt="MOJO neon glowing against a deep blue sky over the crowd at night" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 12"><img decoding="async" src="img/sjb-12.jpg" alt="Two DJs at the decks in smoke, one with a cigarette, one in headphones and sunglasses" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 13"><img decoding="async" src="img/sjb-13.jpg" alt="Three friends leaning into the camera at night, one with a cigarette, one in a red B cap" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 14"><img decoding="async" src="img/sjb-14.jpg" alt="Guest in a red cap and sunglasses holding a beer, light streaks across the frame" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 15"><img decoding="async" src="img/sjb-15.jpg" alt="Portrait of a guest in sunglasses and a white tee in the red-lit crowd" loading="lazy"></button>
+</div>
+</div>
+<div class="gal" id="g-bs2" data-t="BSMNT" data-m="Boston · 09/11/2026 · for Dew Galvin and nablermusic" data-cap="BSMNT · 09/11/2026" data-cover="0" hidden>
+<div class="sh" id="ph-bs2"><h4 class="serif">Photos</h4><span>8</span></div>
+<div class="ph">
+<button class="gi" type="button" aria-label="Open photo 1"><img decoding="async" src="img/bs2-01.jpg" alt="Blurred DJ in a pink shirt at the decks in a dark room" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 2"><img decoding="async" src="img/bs2-02.jpg" alt="DJ in side profile in a pink shirt behind the decks" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 3"><img decoding="async" src="img/bs2-03.jpg" alt="DJ in a Hellbent shirt under scattered red lights" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 4"><img decoding="async" src="img/bs2-04.jpg" alt="DJ seen from behind with the decks laid out below" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 5"><img decoding="async" src="img/bs2-05.jpg" alt="Long exposure with red light streaks across the booth" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 6"><img decoding="async" src="img/bs2-06.jpg" alt="DJ in a cap mid-motion, blurred" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 7"><img decoding="async" src="img/bs2-07.jpg" alt="Overhead view of the CDJs and mixer" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 8"><img decoding="async" src="img/bs2-08.jpg" alt="DJ and friends gathered around the decks" loading="lazy"></button>
+</div>
+<div class="vd"><div class="sh" id="vd-bs2"><h4 class="serif">Videos</h4><span>1</span></div><div class="vg">
+<div class="vi"><video controls preload="none" playsinline muted poster="clips/p4.jpg" src="clips/c4.mp4"></video></div>
+</div></div>
+</div>
+<div class="gal" id="g-hsp" data-t="MOJO x High Street Place" data-m="Boston · 10/31/2026 · for Jaysync Music" data-cap="MOJO x High Street Place · 10/31/2026" data-cover="5" hidden>
+<div class="sh" id="ph-hsp"><h4 class="serif">Photos</h4><span>11</span></div>
+<div class="ph">
+<button class="gi" type="button" aria-label="Open photo 1"><img decoding="async" src="img/hsp-01.jpg" alt="MOJO neon logo glowing red over the crowd and stage lights" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 2"><img decoding="async" src="img/hsp-02.jpg" alt="DJ in a knit hat with one arm raised under red stage lights" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 3"><img decoding="async" src="img/hsp-03.jpg" alt="MOJO logo between red drapes above a silhouetted crowd" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 4"><img decoding="async" src="img/hsp-04.jpg" alt="Person in a cardboard pumpkin mask covering it with a hand" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 5"><img decoding="async" src="img/hsp-05.jpg" alt="Costumed guest in a gingerbread-man head clapping beside a person in a hi-vis vest at the decks" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 6"><img decoding="async" src="img/hsp-06.jpg" alt="DJ in yellow overalls and a knit hat under the blurred MOJO sign" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 7"><img decoding="async" src="img/hsp-07.jpg" alt="Two people leaning close at the decks in a motion-blurred frame" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 8"><img decoding="async" src="img/hsp-08.jpg" alt="Close-up of a rhinestone mask in streaking red light" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 9"><img decoding="async" src="img/hsp-09.jpg" alt="Guest in a Croatia water polo cap and swim goggles holding a cup" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 10"><img decoding="async" src="img/hsp-10.jpg" alt="DJ in a top hat and white sunglasses at the decks with dancers behind" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 11"><img decoding="async" src="img/hsp-11.jpg" alt="Guest in a yellow cap and silver sunglasses grinning at the camera" loading="lazy"></button>
+</div>
+</div>
+<div class="gal" id="g-p44" data-t="Province 44" data-m="Boston · Not artist approved" data-cap="Province 44 · Not artist approved" data-cover="0" hidden>
+<div class="sh" id="ph-p44"><h4 class="serif">Photos</h4><span>19</span></div>
+<div class="ph">
+<button class="gi" type="button" aria-label="Open photo 1"><img decoding="async" src="img/p44-01.jpg" alt="Province 44 neon sign in red long-exposure light beside a stage light" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 2"><img decoding="async" src="img/p44-02.jpg" alt="Province 44 event photo 1" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 3"><img decoding="async" src="img/p44-03.jpg" alt="Province 44 event photo 2" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 4"><img decoding="async" src="img/p44-04.jpg" alt="Province 44 event photo 3" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 5"><img decoding="async" src="img/p44-05.jpg" alt="Province 44 event photo 4" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 6"><img decoding="async" src="img/p44-06.jpg" alt="Province 44 event photo 5" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 7"><img decoding="async" src="img/p44-07.jpg" alt="Province 44 event photo 6" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 8"><img decoding="async" src="img/p44-08.jpg" alt="Province 44 event photo 7" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 9"><img decoding="async" src="img/p44-09.jpg" alt="Province 44 event photo 8" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 10"><img decoding="async" src="img/p44-10.jpg" alt="Province 44 event photo 9" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 11"><img decoding="async" src="img/p44-11.jpg" alt="Province 44 event photo 10" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 12"><img decoding="async" src="img/p44-12.jpg" alt="Province 44 event photo 11" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 13"><img decoding="async" src="img/p44-13.jpg" alt="Province 44 event photo 12" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 14"><img decoding="async" src="img/p44-14.jpg" alt="Province 44 event photo 13" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 15"><img decoding="async" src="img/p44-15.jpg" alt="Province 44 event photo 14" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 16"><img decoding="async" src="img/p44-16.jpg" alt="Province 44 event photo 15" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 17"><img decoding="async" src="img/p44-17.jpg" alt="Province 44 event photo 16" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 18"><img decoding="async" src="img/p44-18.jpg" alt="Province 44 event photo 17" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 19"><img decoding="async" src="img/p44-19.jpg" alt="Province 44 event photo 18" loading="lazy"></button>
+</div>
+<div class="vd"><div class="sh" id="vd-p44"><h4 class="serif">Videos</h4><span>1</span></div><div class="vg">
+<div class="vi"><video controls preload="none" playsinline poster="clips/q1.jpg" src="clips/q1.mp4"></video></div>
+</div></div>
+</div>
+<div class="gal" id="g-dyg" data-t="Ruze &amp; George" data-m="Province 44, Boston · 11/22/2026 · @ruzeuk &amp; @georgesmeddles · Leica Q, Sony a7 IV" data-cap="Ruze &amp; George · 11/22/2026" data-cover="31" hidden>
+<div class="sh" id="ph-dyg"><h4 class="serif">Photos</h4><span>39</span></div>
+<div class="ph">
+<button class="gi" type="button" aria-label="Open photo 1"><img decoding="async" src="img/dyg-01.jpg" alt="Province 44 event photo 1" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 2"><img decoding="async" src="img/dyg-02.jpg" alt="Province 44 event photo 2" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 3"><img decoding="async" src="img/dyg-03.jpg" alt="Province 44 event photo 3" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 4"><img decoding="async" src="img/dyg-04.jpg" alt="Province 44 event photo 4" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 5"><img decoding="async" src="img/dyg-05.jpg" alt="Province 44 event photo 5" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 6"><img decoding="async" src="img/dyg-06.jpg" alt="Province 44 event photo 6" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 7"><img decoding="async" src="img/dyg-07.jpg" alt="Province 44 event photo 7" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 8"><img decoding="async" src="img/dyg-08.jpg" alt="Province 44 event photo 8" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 9"><img decoding="async" src="img/dyg-09.jpg" alt="Province 44 event photo 9" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 10"><img decoding="async" src="img/dyg-10.jpg" alt="Province 44 event photo 10" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 11"><img decoding="async" src="img/dyg-11.jpg" alt="Province 44 event photo 11" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 12"><img decoding="async" src="img/dyg-12.jpg" alt="Province 44 event photo 12" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 13"><img decoding="async" src="img/dyg-13.jpg" alt="Province 44 event photo 13" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 14"><img decoding="async" src="img/dyg-14.jpg" alt="Province 44 event photo 14" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 15"><img decoding="async" src="img/dyg-15.jpg" alt="Province 44 event photo 15" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 16"><img decoding="async" src="img/dyg-16.jpg" alt="Province 44 event photo 16" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 17"><img decoding="async" src="img/dyg-17.jpg" alt="Province 44 event photo 17" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 18"><img decoding="async" src="img/dyg-18.jpg" alt="Province 44 event photo 18" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 19"><img decoding="async" src="img/dyg-19.jpg" alt="Province 44 event photo 19" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 20"><img decoding="async" src="img/dyg-20.jpg" alt="Province 44 event photo 20" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 21"><img decoding="async" src="img/dyg-21.jpg" alt="Province 44 event photo 21" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 22"><img decoding="async" src="img/dyg-22.jpg" alt="Province 44 event photo 22" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 23"><img decoding="async" src="img/dyg-23.jpg" alt="Province 44 event photo 23" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 24"><img decoding="async" src="img/dyg-24.jpg" alt="Province 44 event photo 24" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 25"><img decoding="async" src="img/dyg-25.jpg" alt="Province 44 event photo 25" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 26"><img decoding="async" src="img/dyg-26.jpg" alt="Province 44 event photo 26" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 27"><img decoding="async" src="img/dyg-27.jpg" alt="Province 44 event photo 27" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 28"><img decoding="async" src="img/dyg-28.jpg" alt="Province 44 event photo 28" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 29"><img decoding="async" src="img/dyg-29.jpg" alt="Province 44 event photo 29" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 30"><img decoding="async" src="img/dyg-30.jpg" alt="Province 44 event photo 30" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 31"><img decoding="async" src="img/dyg-31.jpg" alt="Province 44 event photo 31" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 32"><img decoding="async" src="img/dyg-32.jpg" alt="Province 44 event photo 32" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 33"><img decoding="async" src="img/dyg-33.jpg" alt="Province 44 event photo 33" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 34"><img decoding="async" src="img/dyg-34.jpg" alt="Province 44 event photo 34" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 35"><img decoding="async" src="img/dyg-35.jpg" alt="Province 44 event photo 35" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 36"><img decoding="async" src="img/dyg-36.jpg" alt="Province 44 event photo 36" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 37"><img decoding="async" src="img/dyg-37.jpg" alt="Province 44 event photo 37" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 38"><img decoding="async" src="img/dyg-38.jpg" alt="Province 44 event photo 38" loading="lazy"></button>
+<button class="gi" type="button" aria-label="Open photo 39"><img decoding="async" src="img/dyg-39.jpg" alt="Province 44 event photo 39" loading="lazy"></button>
+</div>
+</div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button type="button" id="lbx">Close</button><button type="button" class="nv" id="lbp" aria-label="Previous photo">←</button><img alt=""><button type="button" class="nv" id="lbn" aria-label="Next photo">→</button><p></p></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},lb=$('lb'),im=lb.querySelector('img'),cp=lb.querySelector('p'),alb=$('alb'),ab=$('ab'),sub=$('wsub'),W=$('work'),btns=[],cur=0,open=null,cap='';
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,BH=RM?'auto':'smooth';
+var SUB='Recent events.';
+[].forEach.call(alb.querySelectorAll('.ac'),function(c){var g=$('g-'+c.dataset.a);if(!g)return;var all=g.querySelectorAll('.gi img'),s=all[Math.min(+g.dataset.cover||0,all.length-1)];if(s)c.querySelector('img').src=s.src;c.addEventListener('click',function(){openAlbum(c.dataset.a)})});
+function openAlbum(k){var g=$('g-'+k);if(!g)return;open=g;alb.hidden=true;ab.hidden=false;g.hidden=false;
+$('abt').textContent=g.dataset.t;$('abm').textContent=g.dataset.m;
+var np=g.querySelectorAll('.gi').length,nv=g.querySelectorAll('.vi').length;
+$('jph').hidden=!nv;$('jvd').hidden=!nv;$('jph').textContent='Photos ('+np+')';$('jvd').textContent='Videos ('+nv+')';
+sub.textContent='Tap a photo to view it full size.';
+g.classList.remove('in');void g.offsetWidth;g.classList.add('in');W.scrollIntoView({behavior:BH});}
+function closeAlbum(){if(open)open.hidden=true;open=null;ab.hidden=true;alb.hidden=false;sub.textContent=SUB;W.scrollIntoView({behavior:BH});}
+$('back').addEventListener('click',closeAlbum);
+$('jph').addEventListener('click',function(){if(open)$('ph-'+open.id.slice(2)).scrollIntoView({behavior:BH})});
+$('jvd').addEventListener('click',function(){if(open){var v=$('vd-'+open.id.slice(2));if(v)v.scrollIntoView({behavior:BH})}});
+[].forEach.call(document.querySelectorAll('.gal'),function(g){[].forEach.call(g.querySelectorAll('.gi'),function(b,i){b.addEventListener('click',function(){btns=[].slice.call(g.querySelectorAll('.gi'));cap=g.dataset.cap||'';show(i)})})});
+function show(i){cur=(i+btns.length)%btns.length;var s=btns[cur].querySelector('img');im.classList.add('ld');im.onload=function(){im.classList.remove('ld')};im.src=s.src;im.alt=s.alt;if(im.complete)im.classList.remove('ld');cp.textContent=cap+'  ·  '+(cur+1)+'\u00a0/\u00a0'+btns.length;if(!lb.classList.contains('on')){lb.classList.add('on');$('lbx').focus()}}
+function hide(){lb.classList.remove('on');im.removeAttribute('src');if(btns[cur])btns[cur].focus()}
+$('lbx').addEventListener('click',hide);
+$('lbp').addEventListener('click',function(e){e.stopPropagation();show(cur-1)});
+$('lbn').addEventListener('click',function(e){e.stopPropagation();show(cur+1)});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target===cp)hide()});
+var tx=null;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1))});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')hide();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+})();
+</script>
+</section>
+
+<section id="about">
+<h2 class="serif">About</h2>
+<div class="about">
+<div class="f"><img decoding="async" src="img/about-01.jpg" alt="Max on a river boat with a Leica Q and a Sony camera around his neck" style="object-position:50% 40%"><div class="cap"><span>Boston boat cruise</span><span>Cloonee</span></div></div>
+<div>
+<p class="serif" style="font-size:clamp(22px,3vw,34px);line-height:1.25;margin:0 0 18px">Maximilian Lusser</p>
+<p>German-born photographer and videographer based in Boston.</p>
+<p>I shoot clubs, artists and events, mostly with flash and a lot of movement.</p>
+<p>Available for bookings and collaborations.</p>
+
+</div>
+</div>
+<div class="trio"><div class="f"><img decoding="async" src="img/about-02.jpg" alt="Max on a pier at night with a camera around his neck" style="object-position:60% 35%"><div class="cap"><span>After Beltran’s set, Boston</span></div></div><div class="f"><img decoding="async" src="img/about-03.jpg" alt="Street corner outside a Leica store, a photographer walking away in a Leitz logo tee" style="object-position:60% 50%"><div class="cap"><span>Leica Store, Boston</span></div></div><div class="f"><img decoding="async" src="img/about-04.jpg" alt="Max filming with a Sony Handycam" style="object-position:50% 40%"><div class="cap"><span>Palace Store, NYC</span></div></div></div>
+</section>
+
+<section id="kit">
+<h2 class="serif">Gear</h2>
+<div class="rig">
+<div class="cam"><div class="f" style="background:radial-gradient(circle at 50% 38%,var(--bg),var(--card))"><img decoding="async" src="img/gear-01.webp" alt="Leica Q camera" style="object-fit:contain;padding:9%;filter:drop-shadow(0 14px 16px rgba(0,0,0,.35))"></div><b><span class="num">01</span> Leica Q</b><p>Everyday camera. Fast and simple.</p></div>
+<div class="cam"><div class="f" style="background:radial-gradient(circle at 50% 38%,var(--bg),var(--card))"><img decoding="async" src="img/gear-02.webp" alt="Sony a7 IV camera body" style="object-fit:contain;padding:9%;filter:drop-shadow(0 14px 16px rgba(0,0,0,.35))"></div><b><span class="num">02</span> Sony a7 IV</b><p>Hybrid photo and video.</p></div>
+<div class="cam"><div class="f" style="background:radial-gradient(circle at 50% 38%,var(--bg),var(--card))"><img decoding="async" src="img/gear-03.webp" alt="Sony Handycam with a mini DVR" style="object-fit:contain;padding:9%;filter:drop-shadow(0 14px 16px rgba(0,0,0,.35))"></div><b><span class="num">03</span> Sony Handycam</b><p>Tape camcorder, rigged to record digitally. Short clips and edits.</p></div>
+<div class="cam"><div class="f" style="background:radial-gradient(circle at 50% 38%,var(--bg),var(--card))"><img decoding="async" src="img/gear-04.webp" alt="Insta360 X4 camera" style="object-fit:contain;padding:9%;filter:drop-shadow(0 14px 16px rgba(0,0,0,.35))"></div><b><span class="num">04</span> Insta360</b><p>360° angles and different perspectives.</p></div>
+<div class="cam"><div class="f" style="background:radial-gradient(circle at 50% 38%,var(--bg),var(--card))"><img decoding="async" src="img/gear-05.webp" alt="GoPro HERO13 Black" style="object-fit:contain;padding:9%;filter:drop-shadow(0 14px 16px rgba(0,0,0,.35))"></div><b><span class="num">05</span> GoPros</b><p>B and C cameras.</p></div>
+</div>
+</section>
+
+<section id="contact">
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:60px;align-items:end}
+.ct .eyebrow{color:var(--acc);letter-spacing:.2em;text-transform:uppercase;font-size:11px;margin:0 0 16px}
+.rows{margin:0;border-bottom:1px solid var(--mut)}
+.rows div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-top:1px solid var(--mut)}
+.rows dt{color:var(--mut);letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.rows dd{margin:0;font-size:16px}
+.rows a{color:var(--fg);text-decoration:none;transition:color .2s}
+.rows a:hover{color:var(--acc)}
+@media(max-width:720px){.ct{grid-template-columns:1fr;gap:36px}.rows div{flex-direction:column;gap:4px}}
+</style>
+<div class="ct">
+<div>
+<p class="eyebrow">Contact</p>
+<h2 class="serif">Bookings</h2>
+<p class="sub">Clubs, events, artists and collaborations.</p>
+<a class="cta" href="mailto:maxlusser@gmail.com?subject=Photography%20inquiry">Email me →</a>
+</div>
+<dl class="rows">
+<div><dt>Email</dt><dd><a href="mailto:maxlusser@gmail.com">maxlusser@gmail.com</a></dd></div>
+<div><dt>Phone</dt><dd><a href="tel:+15854810902">(585) 481-0902</a></dd></div>
+<div><dt>Instagram</dt><dd><a href="https://www.instagram.com/maxespics" target="_blank" rel="noopener">@maxespics</a></dd></div>
+</dl>
+</div>
+</section>
+
+<footer><span>© 2026 MAXESPICS</span><span>Shot on Leica · Sony · Insta360 · GoPro</span></footer>
+
+
+<script>
+(function(){
+var vids=[].slice.call(document.querySelectorAll('video'));
+function stopAll(except){vids.forEach(function(v){if(v!==except&&!v.paused)v.pause()})}
+vids.forEach(function(v){v.addEventListener('play',function(){stopAll(v)})});
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting&&!e.target.paused)e.target.pause()})},{threshold:0.25});
+vids.forEach(function(v){io.observe(v)});
+}
+var back=document.getElementById('back');if(back)back.addEventListener('click',function(){stopAll()});
+document.addEventListener('visibilitychange',function(){if(document.hidden)stopAll()});
+})();
+</script>
+</body>
+</html>
