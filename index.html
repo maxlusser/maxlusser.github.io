@@ -11,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e0d0b;--fg:#f2efe9;--mut:#8f897d;--acc:#909f60;--card:#1a1814;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0d0b;--fg:#f2efe9;--mut:#8f897d;--acc:#909f60;--card:#1a1814}}
-:root[data-theme="dark"]{--bg:#0e0d0b;--fg:#f2efe9;--mut:#8f897d;--acc:#909f60;--card:#1a1814}
+:root{--bg:#0e0d0b;--fg:#f2efe9;--mut:#8f897d;--acc:#6d6d2c;--card:#1a1814;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0d0b;--fg:#f2efe9;--mut:#8f897d;--acc:#6d6d2c;--card:#1a1814}}
+:root[data-theme="dark"]{--bg:#0e0d0b;--fg:#f2efe9;--mut:#8f897d;--acc:#6d6d2c;--card:#1a1814}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:'Space Mono',ui-monospace,monospace;font-size:14px;line-height:1.6}
@@ -57,7 +57,7 @@ h2{font-size:clamp(30px,5vw,64px);margin:0 0 8px;letter-spacing:-.02em}
 .strip div{display:inline-block;animation:m 28s linear infinite}
 @keyframes m{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.strip div,.rec{animation:none}}
-.cta{display:inline-block;margin-top:20px;padding:16px 28px;background:var(--acc);color:var(--bg);font-weight:700;text-decoration:none;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.cta{display:inline-block;margin-top:20px;padding:16px 28px;background:var(--acc);color:var(--fg);font-weight:700;text-decoration:none;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 footer{padding:30px 5vw;color:var(--mut);font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .tip{color:var(--mut);font-size:11px;margin-top:14px}
 
