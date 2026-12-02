@@ -450,7 +450,7 @@ $('back').addEventListener('click',function(){if(H&&history.state&&history.state
 $('jph').addEventListener('click',function(){if(open)$('ph-'+open.id.slice(2)).scrollIntoView({behavior:BH})});
 $('jvd').addEventListener('click',function(){if(open){var v=$('vd-'+open.id.slice(2));if(v)v.scrollIntoView({behavior:BH})}});
 [].forEach.call(document.querySelectorAll('.gal'),function(g){[].forEach.call(g.querySelectorAll('.gi'),function(b,i){b.addEventListener('click',function(){btns=[].slice.call(g.querySelectorAll('.gi'));cap=g.dataset.cap||'';show(i)})})});
-function show(i){cur=(i+btns.length)%btns.length;var s=btns[cur].querySelector('img');im.classList.add('ld');im.onload=function(){im.classList.remove('ld')};im.src=s.src;im.alt=s.alt;if(im.complete)im.classList.remove('ld');cp.textContent=cap+'  ·  '+(cur+1)+'\u00a0/\u00a0'+btns.length;if(!lb.classList.contains('on')){lb.classList.add('on');$('lbx').focus();if(H){var st=history.state||{};history.pushState({a:st.a,lb:1},'',location.hash)}}}
+function show(i){cur=(i+btns.length)%btns.length;var s=btns[cur].querySelector('img');if(window.gcEvent&&s){var gg=s.closest('.gal');gcEvent('photo/'+(s.getAttribute('src')||'').split('/').pop().replace(/\.jpg$/,''),'Photo: '+(gg?gg.dataset.t:'')+' #'+(cur+1))}im.classList.add('ld');im.onload=function(){im.classList.remove('ld')};im.src=s.src;im.alt=s.alt;if(im.complete)im.classList.remove('ld');cp.textContent=cap+'  ·  '+(cur+1)+'\u00a0/\u00a0'+btns.length;if(!lb.classList.contains('on')){lb.classList.add('on');$('lbx').focus();if(H){var st=history.state||{};history.pushState({a:st.a,lb:1},'',location.hash)}}}
 function hide(){if(H&&history.state&&history.state.lb){history.back();return}hideNow()}
 function hideNow(){lb.classList.remove('on');im.removeAttribute('src');if(btns[cur])btns[cur].focus()}
 $('lbx').addEventListener('click',hide);
@@ -569,6 +569,17 @@ var back=document.getElementById('back');if(back)back.addEventListener('click',f
 document.addEventListener('visibilitychange',function(){if(document.hidden)stopAll()});
 })();
 </script>
+<script>(function(){
+function ev(p,t){if(window.gcEvent)gcEvent(p,t)}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+if(a.classList.contains('cta'))ev('contact/email-button','Contact: Email me button');
+else if(h.indexOf('mailto:')===0)ev('contact/email','Contact: email address');
+else if(h.indexOf('tel:')===0)ev('contact/phone','Contact: phone number');
+else if(h.indexOf('instagram.com')>-1)ev('contact/instagram','Contact: Instagram');
+else if(h==='#contact'&&a.closest('#about'))ev('click/book-a-shoot','Click: Book a shoot');},true);
+if('IntersectionObserver' in window){var seen={};var io=new IntersectionObserver(function(es){es.forEach(function(x){var id=x.target.id;if(x.isIntersecting&&!seen[id]){seen[id]=1;ev('section/'+id,'Reached section: '+({work:'Work',about:'About',kit:'Gear',contact:'Contact'}[id]||id))}})},{rootMargin:'-45% 0px -45% 0px',threshold:0});
+['work','about','kit','contact'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}
+})();</script>
 <script>window.gcEvent=function(p,t){var n=0;(function f(){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:p,title:t,event:true})}else if(n++<20)setTimeout(f,500)})()};</script>
 <script data-goatcounter="https://maxespics.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
