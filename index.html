@@ -60,6 +60,7 @@ footer{padding:30px 5vw;color:var(--mut);font-size:11px;display:flex;justify-con
 .tip{color:var(--mut);font-size:11px;margin-top:14px}
 
 .ac[data-a="cln"] img{object-position:50% 36%}
+footer .rights{max-width:52ch}
 </style>
 </head>
 <body>
@@ -98,7 +99,7 @@ footer{padding:30px 5vw;color:var(--mut);font-size:11px;display:flex;justify-con
 .ab .jp button[hidden]{display:none}
 .gal[hidden],.alb[hidden],.ab[hidden]{display:none}
 .gal.in{animation:gin .45s ease-out}
-@keyframes gin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes gin{from{opacity:0}to{opacity:1}}
 .sh{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 16px;scroll-margin-top:70px}
 .sh h4{margin:0;font-size:22px;font-weight:400}
 .sh span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
@@ -428,16 +429,18 @@ footer{padding:30px 5vw;color:var(--mut);font-size:11px;display:flex;justify-con
 var $=function(i){return document.getElementById(i)},lb=$('lb'),im=lb.querySelector('img'),cp=lb.querySelector('p'),alb=$('alb'),ab=$('ab'),sub=$('wsub'),W=$('work'),btns=[],cur=0,open=null,cap='';
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,BH=RM?'auto':'smooth';
 var SUB='Recent events.';
-[].forEach.call(alb.querySelectorAll('.ac'),function(c){var g=$('g-'+c.dataset.a);if(!g)return;var all=g.querySelectorAll('.gi img'),s=all[Math.min(+g.dataset.cover||0,all.length-1)];if(s)c.querySelector('img').src=s.src;c.addEventListener('click',function(){openAlbum(c.dataset.a)})});
+[].forEach.call(alb.querySelectorAll('.ac'),function(c){var g=$('g-'+c.dataset.a);if(!g)return;var all=g.querySelectorAll('.gi img'),s=all[Math.min(+g.dataset.cover||0,all.length-1)];if(s)c.querySelector('img').src=s.src;c.addEventListener('click',function(){lastCard=c;openAlbum(c.dataset.a)})});
+var lastCard=null,prevY=null;if('scrollRestoration' in history)history.scrollRestoration='manual';
 var H=!!(window.history&&history.pushState);
-function openAlbum(k,fh){var g=$('g-'+k);if(!g)return;if(open&&open!==g)open.hidden=true;if(H&&!fh)history.pushState({a:k},'','#a-'+k);open=g;alb.hidden=true;ab.hidden=false;g.hidden=false;
+function openAlbum(k,fh){var g=$('g-'+k);if(!g)return;if(!open)prevY=window.pageYOffset;if(open&&open!==g)open.hidden=true;if(H&&!fh)history.pushState({a:k},'','#a-'+k);open=g;alb.hidden=true;ab.hidden=false;g.hidden=false;
 $('abt').textContent=g.dataset.t;$('abm').textContent=g.dataset.m;
 var np=g.querySelectorAll('.gi').length,nv=g.querySelectorAll('.vi').length;
 $('jph').hidden=!nv;$('jvd').hidden=!nv;$('jph').textContent='Photos ('+np+')';$('jvd').textContent='Videos ('+nv+')';
 sub.textContent='Tap a photo to view it full size.';
-g.classList.remove('in');void g.offsetWidth;g.classList.add('in');goTo(matchMedia('(max-width:860px)').matches?$('ph-'+k):ab);}
-function goTo(t){if(!t){W.scrollIntoView({behavior:BH});return}var h=document.querySelector('header'),off=(h&&getComputedStyle(h).position!=='static'?h.offsetHeight:0)+10;window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-off,behavior:BH})}
-function closeAlbum(){if(lb.classList.contains('on'))hideNow();if(open)open.hidden=true;open=null;ab.hidden=true;alb.hidden=false;sub.textContent=SUB;W.scrollIntoView({behavior:BH});}
+g.classList.remove('in');goTo(matchMedia('(max-width:860px)').matches?$('ph-'+k):ab);void g.offsetWidth;g.classList.add('in');}
+function goTo(t){if(!t){W.scrollIntoView({behavior:BH});return}var h=document.querySelector('header'),off=(h&&getComputedStyle(h).position!=='static'?h.offsetHeight:0)+10;var de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';window.scrollTo(0,Math.max(0,t.getBoundingClientRect().top+window.pageYOffset-off));de.style.scrollBehavior=sb}
+function closeAlbum(){if(lb.classList.contains('on'))hideNow();var k0=open?open.id.slice(2):null;if(open)open.hidden=true;open=null;ab.hidden=true;alb.hidden=false;sub.textContent=SUB;var lc=lastCard;if(!lc&&k0)lc=alb.querySelector('.ac[data-a="'+k0+'"]');if(prevY!==null&&lastCard){jump(prevY)}else goTo(lc||W);prevY=null;}
+function jump(y){var de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior='auto';window.scrollTo(0,y);de.style.scrollBehavior=sb}
 $('back').addEventListener('click',function(){if(H&&history.state&&history.state.a)history.back();else closeAlbum()});
 $('jph').addEventListener('click',function(){if(open)$('ph-'+open.id.slice(2)).scrollIntoView({behavior:BH})});
 $('jvd').addEventListener('click',function(){if(open){var v=$('vd-'+open.id.slice(2));if(v)v.scrollIntoView({behavior:BH})}});
@@ -452,7 +455,7 @@ lb.addEventListener('click',function(e){if(e.target===lb||e.target===cp)hide()})
 var tx=null;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1))});
 if(H){window.addEventListener('popstate',function(e){var st=e.state||{};if(lb.classList.contains('on')&&!st.lb)hideNow();var hk=(/^#a-([\w-]+)$/.exec(location.hash)||[])[1];var k=st.a||(hk&&$('g-'+hk)?hk:null);if(k){if(!open||open.id!=='g-'+k)openAlbum(k,true)}else if(open)closeAlbum()});
-var m=/^#a-([\w-]+)$/.exec(location.hash);if(m&&$('g-'+m[1])){history.replaceState(null,'',location.pathname);openAlbum(m[1])}}
+var m=/^#a-([\w-]+)$/.exec(location.hash);if(m&&$('g-'+m[1])){history.replaceState(null,'',location.pathname);openAlbum(m[1]);var rk=m[1],fix=function(){if(open&&open.id==='g-'+rk&&window.pageYOffset<10+document.body.scrollHeight)goTo(matchMedia('(max-width:860px)').matches?$('ph-'+rk):ab)};if(document.readyState!=='complete')window.addEventListener('load',fix,{once:true});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fix)}}
 document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')hide();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
 })();
 </script>
@@ -545,7 +548,7 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))
 </div>
 </section>
 
-<footer><span>© 2026 MAXESPICS</span><span>Shot on Leica · Sony · Insta360 · GoPro</span></footer>
+<footer><span>© 2026 Maximilian Lusser · @maxespics</span><span class="rights">All photos and videos are my own work. Do not copy, reuse or repost without permission.</span></footer>
 
 
 <script>
