@@ -5,9 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e0d0b">
 <meta name="color-scheme" content="dark">
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Maximilian Lusser — photo and video portfolio.">
-<title>Maximilian Lusser — Portfolio</title>
+<meta name="description" content="Maximilian Lusser is a Boston event and nightlife photographer and videographer. Photo and video for clubs, DJs, artists, promoters and brands in Boston and New York.">
+<title>Maximilian Lusser | Boston Event &amp; Nightlife Photographer</title>
+<link rel="canonical" href="https://maxlusser.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maximilian Lusser">
+<meta property="og:title" content="Maximilian Lusser | Boston Event &amp; Nightlife Photographer">
+<meta property="og:description" content="Photo and video for clubs, DJs, artists and promoters in Boston. MOJO, BSMNT, Province 44, Boat Cruise Boston and more.">
+<meta property="og:url" content="https://maxlusser.github.io/">
+<meta property="og:image" content="https://maxlusser.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DJ at the decks facing a crowd under white light beams at Province 44, Boston">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Maximilian Lusser | Boston Event &amp; Nightlife Photographer">
+<meta name="twitter:description" content="Photo and video for clubs, DJs, artists and promoters in Boston.">
+<meta name="twitter:image" content="https://maxlusser.github.io/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Maximilian Lusser Photography","description":"Event and nightlife photographer and videographer in Boston, Massachusetts. Photo and video for clubs, DJs, artists, promoters and brands.","url":"https://maxlusser.github.io/","image":"https://maxlusser.github.io/og.jpg","email":"maxlusser@gmail.com","telephone":"+1-585-481-0902","areaServed":[{"@type":"City","name":"Boston"},{"@type":"City","name":"New York"}],"address":{"@type":"PostalAddress","addressLocality":"Boston","addressRegion":"MA","addressCountry":"US"},"founder":{"@type":"Person","name":"Maximilian Lusser","jobTitle":"Photographer and videographer","sameAs":["https://www.instagram.com/maxespics"]},"sameAs":["https://www.instagram.com/maxespics"],"knowsAbout":["Event photography","Nightlife photography","Concert photography","DJ photography","Event videography"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
@@ -434,7 +448,7 @@ footer .rights{max-width:52ch}
 var $=function(i){return document.getElementById(i)},lb=$('lb'),im=lb.querySelector('img'),cp=lb.querySelector('p'),alb=$('alb'),ab=$('ab'),sub=$('wsub'),W=$('work'),btns=[],cur=0,open=null,cap='';
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,BH=RM?'auto':'smooth';
 var SUB='Recent events.';
-[].forEach.call(alb.querySelectorAll('.ac'),function(c){var g=$('g-'+c.dataset.a);if(!g)return;var all=g.querySelectorAll('.gi img'),s=all[Math.min(+g.dataset.cover||0,all.length-1)];if(s)c.querySelector('img').src=s.src;c.addEventListener('click',function(){lastCard=c;openAlbum(c.dataset.a)})});
+[].forEach.call(alb.querySelectorAll('.ac'),function(c){var g=$('g-'+c.dataset.a);if(!g)return;var all=g.querySelectorAll('.gi img'),s=all[Math.min(+g.dataset.cover||0,all.length-1)];if(s){var ci=c.querySelector('img');ci.src=s.src;ci.alt=(g.dataset.t||'')+' event photography, '+((g.dataset.m||'').split(' · ')[0]||'Boston')+' (Maximilian Lusser)'}c.addEventListener('click',function(){lastCard=c;openAlbum(c.dataset.a)})});
 var lastCard=null,prevY=null;if('scrollRestoration' in history)history.scrollRestoration='manual';
 var H=!!(window.history&&history.pushState);
 function openAlbum(k,fh){var g=$('g-'+k);if(!g)return;if(!fh&&window.gcEvent)gcEvent('album/'+k,'Album: '+g.dataset.t);if(!open)prevY=window.pageYOffset;if(open&&open!==g)open.hidden=true;if(H&&!fh)history.pushState({a:k},'','#a-'+k);open=g;alb.hidden=true;ab.hidden=false;g.hidden=false;
