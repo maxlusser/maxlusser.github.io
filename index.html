@@ -5,9 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e0d0b">
 <meta name="color-scheme" content="dark">
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Maximilian Lusser — photo and video portfolio.">
-<title>Maximilian Lusser — Portfolio</title>
+<meta name="description" content="Maximilian Lusser is a Boston event and nightlife photographer and videographer. Photo and video for clubs, DJs, artists, promoters and brands in Boston and New York.">
+<title>Maximilian Lusser | Boston Event &amp; Nightlife Photographer</title>
+<link rel="canonical" href="https://maxlusser.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maximilian Lusser">
+<meta property="og:title" content="Maximilian Lusser | Boston Event &amp; Nightlife Photographer">
+<meta property="og:description" content="Photo and video for clubs, DJs, artists and promoters in Boston. MOJO, BSMNT, Province 44, Boat Cruise Boston and more.">
+<meta property="og:url" content="https://maxlusser.github.io/">
+<meta property="og:image" content="https://maxlusser.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DJ at the decks facing a crowd under white light beams at Province 44, Boston">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Maximilian Lusser | Boston Event &amp; Nightlife Photographer">
+<meta name="twitter:description" content="Photo and video for clubs, DJs, artists and promoters in Boston.">
+<meta name="twitter:image" content="https://maxlusser.github.io/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Maximilian Lusser Photography","description":"Event and nightlife photographer and videographer in Boston, Massachusetts. Photo and video for clubs, DJs, artists, promoters and brands.","url":"https://maxlusser.github.io/","image":"https://maxlusser.github.io/og.jpg","email":"maxlusser@gmail.com","telephone":"+1-585-481-0902","areaServed":[{"@type":"City","name":"Boston"},{"@type":"City","name":"New York"}],"address":{"@type":"PostalAddress","addressLocality":"Boston","addressRegion":"MA","addressCountry":"US"},"founder":{"@type":"Person","name":"Maximilian Lusser","jobTitle":"Photographer and videographer","sameAs":["https://www.instagram.com/maxespics"]},"sameAs":["https://www.instagram.com/maxespics"],"knowsAbout":["Event photography","Nightlife photography","Concert photography","DJ photography","Event videography"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;1,300&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
@@ -74,7 +88,7 @@ footer .rights{max-width:52ch}
 <div class="hero">
 <div class="vf"></div><div class="rec">● REC</div>
 <h1 class="serif">Maximilian Lusser<br><em>Portfolio.</em></h1>
-<p>Photo and video, from small moments to big events.</p>
+<p>Boston event and nightlife photographer. Photo and video for clubs, DJs, artists and promoters, from small moments to big events.</p>
 </div>
 
 <div class="strip serif" aria-hidden="true"><div>Photo ✦ Video ✦ Maximilian Lusser ✦ Photo ✦ Video ✦ Maximilian Lusser ✦ Photo ✦ Video ✦ Maximilian Lusser ✦ Photo ✦ Video ✦ Maximilian Lusser ✦&nbsp;</div></div>
@@ -132,7 +146,7 @@ footer .rights{max-width:52ch}
 @media(prefers-reduced-motion:reduce){.gal.in{animation:none}.ac img,.gi img{transition:none}}
 </style>
 <h2 class="serif">Work</h2>
-<p class="sub" id="wsub">Recent events.</p>
+<p class="sub" id="wsub">Recent events in Boston and New York.</p>
 <div class="alb" id="alb">
 <button class="ac" type="button" data-a="dyg" aria-label="Open album: Ruze &amp; George at Province 44, 11/22/2026"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">Ruze &amp; George</h3><span class="m">Province 44 · 11/22/2026 · 39 photos</span></span></button>
 <button class="ac" type="button" data-a="hsp" aria-label="Open album: MOJO x High Street Place"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">MOJO x High Street Place</h3><span class="m">Boston · 10/31/2026 · 11 photos · 1 video</span></span></button>
@@ -434,7 +448,7 @@ footer .rights{max-width:52ch}
 var $=function(i){return document.getElementById(i)},lb=$('lb'),im=lb.querySelector('img'),cp=lb.querySelector('p'),alb=$('alb'),ab=$('ab'),sub=$('wsub'),W=$('work'),btns=[],cur=0,open=null,cap='';
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,BH=RM?'auto':'smooth';
 var SUB='Recent events.';
-[].forEach.call(alb.querySelectorAll('.ac'),function(c){var g=$('g-'+c.dataset.a);if(!g)return;var all=g.querySelectorAll('.gi img'),s=all[Math.min(+g.dataset.cover||0,all.length-1)];if(s)c.querySelector('img').src=s.src;c.addEventListener('click',function(){lastCard=c;openAlbum(c.dataset.a)})});
+[].forEach.call(alb.querySelectorAll('.ac'),function(c){var g=$('g-'+c.dataset.a);if(!g)return;var all=g.querySelectorAll('.gi img'),s=all[Math.min(+g.dataset.cover||0,all.length-1)];if(s){var ci=c.querySelector('img');ci.src=s.src;ci.alt=(g.dataset.t||'')+' event photography, '+((g.dataset.m||'').split(' · ')[0]||'Boston')+' (Maximilian Lusser)'}c.addEventListener('click',function(){lastCard=c;openAlbum(c.dataset.a)})});
 var lastCard=null,prevY=null;if('scrollRestoration' in history)history.scrollRestoration='manual';
 var H=!!(window.history&&history.pushState);
 function openAlbum(k,fh){var g=$('g-'+k);if(!g)return;if(!fh&&window.gcEvent)gcEvent('album/'+k,'Album: '+g.dataset.t);if(!open)prevY=window.pageYOffset;if(open&&open!==g)open.hidden=true;if(H&&!fh)history.pushState({a:k},'','#a-'+k);open=g;alb.hidden=true;ab.hidden=false;g.hidden=false;
@@ -537,6 +551,15 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))
 .rows a{color:var(--fg);text-decoration:none;transition:color .2s}
 .rows a:hover{color:var(--acc)}
 @media(max-width:720px){.ct{grid-template-columns:1fr;gap:36px}.rows div{flex-direction:column;gap:4px}}
+.bk{margin-top:36px;border-top:1px solid var(--mut);padding-top:22px;display:grid;gap:14px}
+.bk-h{margin:0;color:var(--mut);font-size:13px}
+.bk-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.bk-g{grid-template-columns:1fr}}
+.bk label{display:grid;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.bk input,.bk select,.bk textarea{font:inherit;font-size:16px;letter-spacing:0;text-transform:none;color:var(--fg);background:var(--card);border:1px solid rgba(143,137,125,.5);border-radius:2px;padding:10px 12px;min-height:44px;width:100%}
+.bk input:focus,.bk select:focus,.bk textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.bk button.cta{cursor:pointer;justify-self:start;margin-top:4px}
+.bk-err{margin:0;color:#ff8a7a;font-size:12px}
 </style>
 <div class="ct">
 <div>
@@ -544,6 +567,20 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))
 <h2 class="serif">Bookings</h2>
 <p class="sub">Clubs, events, artists and collaborations.</p>
 <a class="cta" href="mailto:maxlusser@gmail.com?subject=Photography%20inquiry">Email me →</a>
+<form class="bk" id="bk" novalidate>
+<p class="bk-h">Or send the details here. It opens an email to me, already filled in.</p>
+<div class="bk-g">
+<label>Your name<input name="name" type="text" autocomplete="name" required></label>
+<label>Your email or Instagram<input name="reply" type="text" autocomplete="email" required></label>
+<label>What is it?<select name="kind"><option>Club night or DJ set</option><option>Concert or artist</option><option>Private event or party</option><option>Brand or venue content</option><option>Something else</option></select></label>
+<label>Date<input name="date" type="date"></label>
+<label>Venue<input name="venue" type="text" placeholder="e.g. Royale, Boston"></label>
+<label>Photo, video or both?<select name="media"><option>Photo</option><option>Video</option><option>Photo and video</option></select></label>
+</div>
+<label>Anything else (hours, budget, vibe)<textarea name="msg" rows="3"></textarea></label>
+<button class="cta" type="submit">Send booking request →</button>
+<p class="bk-err" id="bk-err" hidden>Add your name and how to reach you first.</p>
+</form>
 </div>
 <dl class="rows">
 <div><dt>Email</dt><dd><a href="mailto:maxlusser@gmail.com">maxlusser@gmail.com</a></dd></div>
@@ -577,6 +614,12 @@ else if(h.indexOf('mailto:')===0)ev('contact/email','Contact: email address');
 else if(h.indexOf('tel:')===0)ev('contact/phone','Contact: phone number');
 else if(h.indexOf('instagram.com')>-1)ev('contact/instagram','Contact: Instagram');
 else if(h==='#contact'&&a.closest('#about'))ev('click/book-a-shoot','Click: Book a shoot');},true);
+var bk=document.getElementById('bk');if(bk)bk.addEventListener('submit',function(e){e.preventDefault();var f=bk.elements,v=function(n){return (f[n]&&f[n].value||'').trim()};
+if(!v('name')||!v('reply')){document.getElementById('bk-err').hidden=false;return}document.getElementById('bk-err').hidden=true;
+var d=v('date'),sub='Booking request: '+v('kind')+(d?' on '+d:'')+(v('venue')?' at '+v('venue'):'');
+var body='Name: '+v('name')+'\nReach me at: '+v('reply')+'\nWhat: '+v('kind')+'\nDate: '+(d||'not set')+'\nVenue: '+(v('venue')||'not set')+'\nPhoto/video: '+v('media')+'\n\n'+v('msg');
+ev('contact/booking-form','Contact: Booking form');
+window.location.href='mailto:maxlusser@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)});
 if('IntersectionObserver' in window){var seen={};var io=new IntersectionObserver(function(es){es.forEach(function(x){var id=x.target.id;if(x.isIntersecting&&!seen[id]){seen[id]=1;ev('section/'+id,'Reached section: '+({work:'Work',about:'About',kit:'Gear',contact:'Contact'}[id]||id))}})},{rootMargin:'-45% 0px -45% 0px',threshold:0});
 ['work','about','kit','contact'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}
 })();</script>
