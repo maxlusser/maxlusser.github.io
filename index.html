@@ -88,7 +88,7 @@ footer .rights{max-width:52ch}
 <div class="hero">
 <div class="vf"></div><div class="rec">● REC</div>
 <h1 class="serif">Maximilian Lusser<br><em>Portfolio.</em></h1>
-<p>Photo and video, from small moments to big events.</p>
+<p>Boston event and nightlife photographer. Photo and video for clubs, DJs, artists and promoters, from small moments to big events.</p>
 </div>
 
 <div class="strip serif" aria-hidden="true"><div>Photo ✦ Video ✦ Maximilian Lusser ✦ Photo ✦ Video ✦ Maximilian Lusser ✦ Photo ✦ Video ✦ Maximilian Lusser ✦ Photo ✦ Video ✦ Maximilian Lusser ✦&nbsp;</div></div>
@@ -146,7 +146,7 @@ footer .rights{max-width:52ch}
 @media(prefers-reduced-motion:reduce){.gal.in{animation:none}.ac img,.gi img{transition:none}}
 </style>
 <h2 class="serif">Work</h2>
-<p class="sub" id="wsub">Recent events.</p>
+<p class="sub" id="wsub">Recent events in Boston and New York.</p>
 <div class="alb" id="alb">
 <button class="ac" type="button" data-a="dyg" aria-label="Open album: Ruze &amp; George at Province 44, 11/22/2026"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">Ruze &amp; George</h3><span class="m">Province 44 · 11/22/2026 · 39 photos</span></span></button>
 <button class="ac" type="button" data-a="hsp" aria-label="Open album: MOJO x High Street Place"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">MOJO x High Street Place</h3><span class="m">Boston · 10/31/2026 · 11 photos · 1 video</span></span></button>
@@ -551,6 +551,15 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))
 .rows a{color:var(--fg);text-decoration:none;transition:color .2s}
 .rows a:hover{color:var(--acc)}
 @media(max-width:720px){.ct{grid-template-columns:1fr;gap:36px}.rows div{flex-direction:column;gap:4px}}
+.bk{margin-top:36px;border-top:1px solid var(--mut);padding-top:22px;display:grid;gap:14px}
+.bk-h{margin:0;color:var(--mut);font-size:13px}
+.bk-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.bk-g{grid-template-columns:1fr}}
+.bk label{display:grid;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.bk input,.bk select,.bk textarea{font:inherit;font-size:16px;letter-spacing:0;text-transform:none;color:var(--fg);background:var(--card);border:1px solid rgba(143,137,125,.5);border-radius:2px;padding:10px 12px;min-height:44px;width:100%}
+.bk input:focus,.bk select:focus,.bk textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.bk button.cta{cursor:pointer;justify-self:start;margin-top:4px}
+.bk-err{margin:0;color:#ff8a7a;font-size:12px}
 </style>
 <div class="ct">
 <div>
@@ -558,6 +567,20 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))
 <h2 class="serif">Bookings</h2>
 <p class="sub">Clubs, events, artists and collaborations.</p>
 <a class="cta" href="mailto:maxlusser@gmail.com?subject=Photography%20inquiry">Email me →</a>
+<form class="bk" id="bk" novalidate>
+<p class="bk-h">Or send the details here. It opens an email to me, already filled in.</p>
+<div class="bk-g">
+<label>Your name<input name="name" type="text" autocomplete="name" required></label>
+<label>Your email or Instagram<input name="reply" type="text" autocomplete="email" required></label>
+<label>What is it?<select name="kind"><option>Club night or DJ set</option><option>Concert or artist</option><option>Private event or party</option><option>Brand or venue content</option><option>Something else</option></select></label>
+<label>Date<input name="date" type="date"></label>
+<label>Venue<input name="venue" type="text" placeholder="e.g. Royale, Boston"></label>
+<label>Photo, video or both?<select name="media"><option>Photo</option><option>Video</option><option>Photo and video</option></select></label>
+</div>
+<label>Anything else (hours, budget, vibe)<textarea name="msg" rows="3"></textarea></label>
+<button class="cta" type="submit">Send booking request →</button>
+<p class="bk-err" id="bk-err" hidden>Add your name and how to reach you first.</p>
+</form>
 </div>
 <dl class="rows">
 <div><dt>Email</dt><dd><a href="mailto:maxlusser@gmail.com">maxlusser@gmail.com</a></dd></div>
@@ -591,6 +614,12 @@ else if(h.indexOf('mailto:')===0)ev('contact/email','Contact: email address');
 else if(h.indexOf('tel:')===0)ev('contact/phone','Contact: phone number');
 else if(h.indexOf('instagram.com')>-1)ev('contact/instagram','Contact: Instagram');
 else if(h==='#contact'&&a.closest('#about'))ev('click/book-a-shoot','Click: Book a shoot');},true);
+var bk=document.getElementById('bk');if(bk)bk.addEventListener('submit',function(e){e.preventDefault();var f=bk.elements,v=function(n){return (f[n]&&f[n].value||'').trim()};
+if(!v('name')||!v('reply')){document.getElementById('bk-err').hidden=false;return}document.getElementById('bk-err').hidden=true;
+var d=v('date'),sub='Booking request: '+v('kind')+(d?' on '+d:'')+(v('venue')?' at '+v('venue'):'');
+var body='Name: '+v('name')+'\nReach me at: '+v('reply')+'\nWhat: '+v('kind')+'\nDate: '+(d||'not set')+'\nVenue: '+(v('venue')||'not set')+'\nPhoto/video: '+v('media')+'\n\n'+v('msg');
+ev('contact/booking-form','Contact: Booking form');
+window.location.href='mailto:maxlusser@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)});
 if('IntersectionObserver' in window){var seen={};var io=new IntersectionObserver(function(es){es.forEach(function(x){var id=x.target.id;if(x.isIntersecting&&!seen[id]){seen[id]=1;ev('section/'+id,'Reached section: '+({work:'Work',about:'About',kit:'Gear',contact:'Contact'}[id]||id))}})},{rootMargin:'-45% 0px -45% 0px',threshold:0});
 ['work','about','kit','contact'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}
 })();</script>
