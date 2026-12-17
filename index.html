@@ -107,10 +107,21 @@ footer .rights{max-width:52ch}
 .ac .im{display:block;overflow:hidden;aspect-ratio:3/2;background:var(--card);border-radius:2px}
 .ac img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .ac:hover img{transform:scale(1.035)}
-.hlc{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.hlc{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;position:relative;background:#000}
 .hlc .cp{position:relative;overflow:hidden;background:#000}
-.hlc .cp img{position:absolute;inset:0;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.hlc .cp img.out{opacity:0}
+.hlc .cp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hlc .c0{--o:100% 100%}.hlc .c1{--o:0% 100%}.hlc .c2{--o:100% 0%}.hlc .c3{--o:0% 0%}
+.hlc .cp img.nw{transform-origin:var(--o);animation:iris 1.15s cubic-bezier(.7,0,.25,1) both,kb 2.6s cubic-bezier(.2,.7,.2,1) both}
+.hlc .c1 img.nw,.hlc .c2 img.nw{animation-delay:.06s,.06s}.hlc .c3 img.nw{animation-delay:.12s,.12s}
+@keyframes iris{from{clip-path:circle(0% at var(--o))}to{clip-path:circle(142% at var(--o))}}
+@keyframes kb{from{transform:scale(1.16)}to{transform:scale(1)}}
+.hlc::before,.hlc::after{content:"";position:absolute;width:18px;height:18px;border:2.5px solid #a9c45c;filter:drop-shadow(0 0 4px rgba(169,196,92,.45));z-index:2;pointer-events:none}
+.hlc::before{top:10px;left:10px;border-right:0;border-bottom:0}.hlc::after{bottom:10px;right:10px;border-left:0;border-top:0}
+.hlc .vfc{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border:1.5px solid #a9c45c;border-radius:50%;z-index:2;pointer-events:none;box-shadow:0 0 0 3px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.hlc.go .vfc{animation:pulse 1.15s cubic-bezier(.7,0,.25,1)}
+@keyframes pulse{0%{transform:scale(1)}35%{transform:scale(.55)}100%{transform:scale(1)}}
+.ac:hover .hlc img{transform:none}
+@media(prefers-reduced-motion:reduce){.hlc .cp img.nw,.hlc.go .vfc{animation:none}}
 
 .ac:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 .ac .t{display:flex;flex-direction:column;gap:6px;padding-top:14px}
@@ -198,16 +209,19 @@ if(!b)return;var pre=new Image();pre.src=b.querySelector('img').src;var pre2=new
 a.classList.add('sw');b.classList.add('sw');setTimeout(function(){if(Date.now()-lt<600){a.classList.remove('sw');b.classList.remove('sw');return}swap(a,b);setTimeout(function(){a.classList.remove('sw');b.classList.remove('sw')},40)},380)}
 setInterval(tick,2000)})();});
 </script>
-<script>document.addEventListener('DOMContentLoaded',function(){(function(){var c=document.querySelector('.hlc');if(!c)return;var pool=c.dataset.pool.split('|'),ps=[].slice.call(c.querySelectorAll('.cp')),order=[0,3,1,2],step=0,nx=4,vis=true;
+<script>document.addEventListener('DOMContentLoaded',function(){(function(){var c=document.querySelector('.hlc');if(!c)return;var sets=c.dataset.sets.split(';').map(function(x){return x.split('|')}),ps=[].slice.call(c.querySelectorAll('.cp')),k=0,vis=true,busy=false;
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(c);
-pool.forEach(function(u){(new Image()).src=u});
-setInterval(function(){if(!vis||document.hidden||c.closest('[hidden]'))return;var cur=ps.map(function(p){return p.querySelector('img:last-child').getAttribute('src')}),u,n=0;
-do{u=pool[nx%pool.length];nx++;n++}while(cur.indexOf(u)>=0&&n<pool.length);
-var p=ps[order[step%4]];step++;var old=p.querySelector('img:last-child'),im=new Image();im.alt='';im.className='out';im.onload=function(){p.appendChild(im);requestAnimationFrame(function(){requestAnimationFrame(function(){im.classList.remove('out')})});setTimeout(function(){if(old.parentNode&&p.children.length>1)old.remove()},800)};im.src=u},2000)})();});
+function load(u){return new Promise(function(r){var i=new Image();i.onload=i.onerror=function(){r()};i.src=u})}
+sets.forEach(function(st){st.forEach(function(u){load(u)})});
+function next(){if(busy||!vis||document.hidden||c.closest('[hidden]'))return;busy=true;var n=(k+1)%sets.length,st=sets[n];
+Promise.all(st.map(load)).then(function(){k=n;c.classList.remove('go');void c.offsetWidth;c.classList.add('go');
+ps.forEach(function(p,i){var olds=[].slice.call(p.querySelectorAll('img')),im=document.createElement('img');im.alt='';im.src=st[i];im.className='nw';p.appendChild(im);
+setTimeout(function(){olds.forEach(function(o){o.remove()})},1400)});setTimeout(function(){busy=false},1450)})}
+setInterval(next,2000)})();});
 </script>
 <div class="alb" id="alb">
-<button class="ac" type="button" data-a="hl" aria-label="Open album: Highlights, 41 photos from 13 events"><span class="im hlc" data-pool="img/hl/dyg-32.jpg|img/vbs-02.jpg|img/hl/hsp-06.jpg|img/p44-01.jpg|img/vbs-04.jpg|img/hl/bs2-05.jpg|img/nyc-08.jpg|img/hl/p4d-34.jpg|img/p44-07.jpg|img/hl/sjb-12.jpg|img/hl/vbs-11.jpg|img/hl/bcb-17.jpg|img/hl/bos-13.jpg|img/nyc-12.jpg"><span class="cp"><img alt="" src="img/hl/dyg-32.jpg"></span><span class="cp"><img alt="" src="img/vbs-02.jpg"></span><span class="cp"><img alt="" src="img/hl/hsp-06.jpg"></span><span class="cp"><img alt="" src="img/p44-01.jpg"></span></span><span class="t"><h3 class="serif">Highlights</h3><span class="m">Boston &amp; New York · 2026 · 41 photos</span></span></button>
+<button class="ac" type="button" data-a="hl" aria-label="Open album: Highlights, 41 photos from 13 events"><span class="im hlc" data-sets="img/p44-01.jpg|img/hl/hsp-06.jpg|img/hl/bs2-05.jpg|img/hl/bos-13.jpg;img/hl/dyg-33.jpg|img/nyc-12.jpg|img/hl/p4d-13.jpg|img/p44-07.jpg;img/hl/bcb-17.jpg|img/hl/dyg-32.jpg|img/hl/p4d-34.jpg|img/nyc-08.jpg;img/vbs-02.jpg|img/hl/sjb-12.jpg|img/vbs-04.jpg|img/hl/vbs-11.jpg"><span class="cp c0"><img alt="" src="img/p44-01.jpg"></span><span class="cp c1"><img alt="" src="img/hl/hsp-06.jpg"></span><span class="cp c2"><img alt="" src="img/hl/bs2-05.jpg"></span><span class="cp c3"><img alt="" src="img/hl/bos-13.jpg"></span><i class="vfc" aria-hidden="true"></i></span><span class="t"><h3 class="serif">Highlights</h3><span class="m">Boston &amp; New York · 2026 · 41 photos</span></span></button>
 
 <button class="ac" type="button" data-a="ice" aria-label="Open album: Tommy Phillips, Province 44 Museum of Ice Cream Pop-Up, 12/05/2026"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">Tommy Phillips, Province 44 Museum of Ice Cream Pop-Up</h3><span class="m">Museum of Ice Cream, Seaport, Boston · 12/05/2026 · 32 photos · 3 videos</span></span></button>
 <button class="ac" type="button" data-a="p4d" aria-label="Open album: Tommy Phillips all night at Province 44, 12/05/2026"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">Tommy Phillips All Night</h3><span class="m">Province 44, Boston · 12/05/2026 · 36 photos</span></span></button>
