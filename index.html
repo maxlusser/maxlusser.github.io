@@ -261,7 +261,7 @@ var hl=document.getElementById('hl');if(hl)J(hl,'.hli');[].forEach.call(document
 var POOL=c.dataset.pool.split('|').map(function(x){var a=x.split(':');return {n:a[0],e:a[0].split('-')[0],o:a[1],b:a[2]==='y'?'o':a[2],f:a[3]==='1'}});
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vis=true,busy=false,AR={},PX={},tiles=[],GC=0,GR=0,W=0,H=0,CW=0,CH=0,GP=2,PXW=0,PXH=0,OX=0,OY=0,LAY=null,LAYP=null,board=null,Q=[],RECENT=[],FIRST=true,NX=null;
 function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
-function url(p){return 'img/'+(p.f&&W>700?'full/':'')+p.n+'.jpg'}
+function url(p){return 'img/'+p.n+'.jpg'}
 function arOf(p){return AR[url(p)]||(p.o==='P'?2/3:1.5)}
 function refill(){Q=Q.concat(shuf(POOL.filter(function(p){return RECENT.indexOf(p.n)<0&&Q.indexOf(p)<0})))}
 function dims(){var r=c.getBoundingClientRect(),w=r.width-12;GP=w>700?3:2;var phone=w<=700;GC=phone?8:18;var cell=Math.floor((w+GP)/GC)-GP;var th=phone?Math.min(window.innerHeight-130,w*1.85):w/1.5;
