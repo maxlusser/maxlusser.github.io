@@ -111,13 +111,13 @@ footer .rights{max-width:52ch}
 .ac .im.hlc{background:#000}
 .hlc .cp{position:relative;overflow:hidden;background:#000}
 .hlc .cp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hlc .fbd{position:absolute;inset:0;display:grid;gap:2px;background:#000}
-.hlc .ft{position:relative;perspective:420px;border-radius:2px;overflow:hidden;background:#0b0a08;box-shadow:0 1px 2px rgba(0,0,0,.8)}
+.hlc .fbd{position:absolute;inset:0;display:grid;gap:0;background:#000}
+.hlc .ft{position:relative;perspective:420px;overflow:hidden;background:#0b0a08}
+.hlc .ft>.s1,.hlc .ft>.s2{box-shadow:inset 0 0 0 .5px rgba(0,0,0,.24)}
 .hlc .ft>i{position:absolute;left:0;right:0;height:50%;background-repeat:no-repeat;background-color:#0b0a08;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform}
 .hlc .ft>.s1,.hlc .ft>.fa{top:0}.hlc .ft>.s2,.hlc .ft>.fb{bottom:0}
 .hlc .ft>.fa{transform-origin:50% 100%;z-index:2}.hlc .ft>.fb{transform-origin:50% 0;z-index:2}
-.hlc .ft::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:rgba(0,0,0,.8);box-shadow:0 1px 0 rgba(255,255,255,.04);z-index:3;pointer-events:none}
-.hlc .ft::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.035);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 42%,rgba(0,0,0,.12) 49.5%,transparent 53%)}
+.hlc .ft::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:rgba(0,0,0,.18);z-index:3;pointer-events:none}
 .hlc::before,.hlc::after{content:"";position:absolute;width:18px;height:18px;border:2.5px solid #a9c45c;filter:drop-shadow(0 0 4px rgba(169,196,92,.45));z-index:2;pointer-events:none}
 .hlc::before{top:14px;left:14px;border-right:0;border-bottom:0}.hlc::after{bottom:14px;right:14px;border-left:0;border-top:0}
 .ac:hover .hlc img{transform:none}
@@ -236,11 +236,11 @@ fa.animate(sh?[{transform:'rotateX(0deg)',filter:'brightness(1)'},{transform:'ro
 var an=fb.animate(sh?[{transform:'rotateX(90deg)',filter:'brightness(.5)'},{transform:'rotateX(-7deg)',filter:'brightness(1.06)',offset:.78},{transform:'rotateX(0deg)',filter:'brightness(1)'}]:[{transform:'rotateX(90deg)'},{transform:'rotateX(0deg)'}],{duration:d2,easing:'cubic-bezier(.2,.6,.35,1)',fill:'forwards'});
 an.onfinish=function(){paint(t.s2,to,t,1);fb.remove();t.cur=to;res()}}})}
 var mix=all;function pick(ex){var u,g=0;do{u=mix[Math.random()*mix.length|0];g++}while(ex.indexOf(u)>=0&&g<40);return u}
-function run(t,to,delay){return new Promise(function(r){setTimeout(function(){var n=2+(Math.random()*3|0),seq=[],ex=[t.cur,to];for(var i=0;i<n;i++){var u=pick(ex);ex.push(u);seq.push(u)}seq.push(to);
-var ch=Promise.resolve();seq.forEach(function(u,i){var last=i===seq.length-1;ch=ch.then(function(){return flip(t,u,last?200:78,last)})});ch.then(r)},delay)})}
+function run(t,seq,delay){return new Promise(function(r){setTimeout(function(){
+var ch=Promise.resolve();seq.forEach(function(u,i){var last=i===seq.length-1;ch=ch.then(function(){return flip(t,u,last?230:105,last)})});ch.then(r)},delay)})}
 function next(){if(busy||!vis||document.hidden||c.closest('[hidden]'))return;busy=true;var n=(k+1)%sets.length,st=sets[n];
 Promise.all(all.map(load)).then(function(){mix=sets[k].concat(st);k=n;c.classList.remove('go');void c.offsetWidth;c.classList.add('go');
-Promise.all(tiles.map(function(t){return run(t,st[t.pi],t.col*(GC>8?11:18)+t.row*(GR>4?13:22)+Math.random()*20)})).then(function(){busy=false;onResize()})})}
+var SQ=st.map(function(to,pi){var ex=[to,tiles.filter(function(t){return t.pi===pi})[0].cur],q=[];for(var i=0;i<2;i++){var u=pick(ex);ex.push(u);q.push(u)}q.push(to);return q});Promise.all(tiles.map(function(t){return run(t,SQ[t.pi],t.col*(GC>8?14:22)+t.row*(GR>4?16:26))})).then(function(){busy=false;onResize()})})}
 if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(c);
 Promise.all(all.map(load)).then(function(){build();if(window.ResizeObserver)new ResizeObserver(onResize).observe(c);else window.addEventListener('resize',onResize);if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidden)return;k=(k+1)%sets.length;tiles.forEach(function(t){t.cur=sets[k][t.pi];paint(t.s1,t.cur,t,0);paint(t.s2,t.cur,t,1)})},4000)})})();});
 </script>
