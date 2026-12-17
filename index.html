@@ -191,7 +191,7 @@ footer .rights{max-width:52ch}
 @media(prefers-reduced-motion:reduce){.gal.in{animation:none}.ac img,.gi img{transition:none}}
 </style>
 <h2 class="serif">Work</h2>
-<p class="sub" id="wsub">Event and nightlife photography in Boston and New York.</p>
+<p class="sub" id="wsub">Best frames from every night.</p>
 <script>document.addEventListener('DOMContentLoaded',function(){(function(){var hl=document.getElementById('hl');if(!hl)return;var it=[].slice.call(hl.querySelectorAll('.hli')),R=it.map(function(b){return parseFloat(b.style.getPropertyValue('--r'))||1}),lw=0;
 function lay(){var W=hl.clientWidth;if(!W||W===lw)return;lw=W;var cs=getComputedStyle(hl),T=parseFloat(cs.getPropertyValue('--T'))||200,g=parseFloat(cs.getPropertyValue('--g'))||6,n=R.length,C=[0],P=[0];
 for(var i=1;i<=n;i++){C[i]=Infinity;var sr=0;for(var j=i-1;j>=0;j--){sr+=R[j];var k=i-j,h=(W-(k-1)*g)/sr;if(h<T*.55)break;var d=(h-T)/T,c=C[j]+d*d*(h>T*1.5?4:1);if(c<C[i]){C[i]=c;P[i]=j}}}
@@ -224,23 +224,23 @@ function paint(el,u,t,half){var W=t.pw,H=t.ph,a=AR[u]||1.5,bw,bh,ox,oy;if(a>W/H)
 el.style.backgroundImage='url("'+u+'")';el.style.backgroundSize=bw.toFixed(1)+'px '+bh.toFixed(1)+'px';el.style.backgroundPosition=(ox-t.x).toFixed(1)+'px '+(oy-t.y-(half?t.h/2:0)).toFixed(1)+'px'}
 function measure(){tiles.forEach(function(t){var pr=t.p.getBoundingClientRect(),r=t.el.getBoundingClientRect();t.pw=pr.width;t.ph=pr.height;t.x=r.left-pr.left;t.y=r.top-pr.top;t.h=r.height;paint(t.s1,t.cur,t,0);paint(t.s2,t.cur,t,1)})}
 var GC=0,GR=0,ro=null;
-function dims(){var r=ps[0].getBoundingClientRect(),cols=Math.max(4,Math.min(8,Math.round(r.width/(r.width>420?78:46)))),tw=r.width/cols,rows=Math.max(2,Math.min(5,Math.round(r.height/tw)));return [cols,rows]}
+function dims(){var r=ps[0].getBoundingClientRect(),cols=Math.max(6,Math.min(12,Math.round(r.width/(r.width>420?56:31)))),tw=r.width/cols,rows=Math.max(4,Math.min(7,Math.round(r.height/tw)));return [cols,rows]}
 function build(){var d=dims();GC=d[0];GR=d[1];tiles=[];ps.forEach(function(p,pi){[].slice.call(p.children).forEach(function(x){x.remove()});var b=document.createElement('span');b.className='fbd';b.style.gridTemplateColumns='repeat('+GC+',1fr)';b.style.gridTemplateRows='repeat('+GR+',1fr)';
 for(var ri=0;ri<GR;ri++)for(var ci=0;ci<GC;ci++){var el=document.createElement('span');el.className='ft';var s1=document.createElement('i'),s2=document.createElement('i');s1.className='s1';s2.className='s2';el.appendChild(s1);el.appendChild(s2);b.appendChild(el);
 tiles.push({p:p,el:el,s1:s1,s2:s2,pi:pi,col:(pi%2)*GC+ci,row:(pi>>1)*GR+ri,cur:sets[k][pi]})}p.appendChild(b)});measure()}
 function onResize(){if(busy)return;var d=dims();if(d[0]!==GC||d[1]!==GR)build();else measure()}
-function flip(t,to,dur){return new Promise(function(res){var from=t.cur,fa=document.createElement('i'),fb=document.createElement('i');fa.className='fa';fb.className='fb';
+function flip(t,to,dur,sh){return new Promise(function(res){var from=t.cur,fa=document.createElement('i'),fb=document.createElement('i');fa.className='fa';fb.className='fb';
 paint(fa,from,t,0);paint(fb,to,t,1);paint(t.s1,to,t,0);t.el.appendChild(fa);
 var d1=dur*.46,d2=dur*.54;
-fa.animate([{transform:'rotateX(0deg)',filter:'brightness(1)'},{transform:'rotateX(-90deg)',filter:'brightness(.45)'}],{duration:d1,easing:'cubic-bezier(.55,0,.9,.6)',fill:'forwards'}).onfinish=function(){fa.remove();t.el.appendChild(fb);
-var an=fb.animate([{transform:'rotateX(90deg)',filter:'brightness(.5)'},{transform:'rotateX(-7deg)',filter:'brightness(1.06)',offset:.78},{transform:'rotateX(0deg)',filter:'brightness(1)'}],{duration:d2,easing:'cubic-bezier(.2,.6,.35,1)',fill:'forwards'});
+fa.animate(sh?[{transform:'rotateX(0deg)',filter:'brightness(1)'},{transform:'rotateX(-90deg)',filter:'brightness(.45)'}]:[{transform:'rotateX(0deg)'},{transform:'rotateX(-90deg)'}],{duration:d1,easing:'cubic-bezier(.55,0,.9,.6)',fill:'forwards'}).onfinish=function(){fa.remove();t.el.appendChild(fb);
+var an=fb.animate(sh?[{transform:'rotateX(90deg)',filter:'brightness(.5)'},{transform:'rotateX(-7deg)',filter:'brightness(1.06)',offset:.78},{transform:'rotateX(0deg)',filter:'brightness(1)'}]:[{transform:'rotateX(90deg)'},{transform:'rotateX(0deg)'}],{duration:d2,easing:'cubic-bezier(.2,.6,.35,1)',fill:'forwards'});
 an.onfinish=function(){paint(t.s2,to,t,1);fb.remove();t.cur=to;res()}}})}
 var mix=all;function pick(ex){var u,g=0;do{u=mix[Math.random()*mix.length|0];g++}while(ex.indexOf(u)>=0&&g<40);return u}
 function run(t,to,delay){return new Promise(function(r){setTimeout(function(){var n=2+(Math.random()*3|0),seq=[],ex=[t.cur,to];for(var i=0;i<n;i++){var u=pick(ex);ex.push(u);seq.push(u)}seq.push(to);
-var ch=Promise.resolve();seq.forEach(function(u,i){var last=i===seq.length-1;ch=ch.then(function(){return flip(t,u,last?210:84)})});ch.then(r)},delay)})}
+var ch=Promise.resolve();seq.forEach(function(u,i){var last=i===seq.length-1;ch=ch.then(function(){return flip(t,u,last?200:78,last)})});ch.then(r)},delay)})}
 function next(){if(busy||!vis||document.hidden||c.closest('[hidden]'))return;busy=true;var n=(k+1)%sets.length,st=sets[n];
 Promise.all(all.map(load)).then(function(){mix=sets[k].concat(st);k=n;c.classList.remove('go');void c.offsetWidth;c.classList.add('go');
-Promise.all(tiles.map(function(t){return run(t,st[t.pi],t.col*(GC>5?16:30)+t.row*(GR>3?20:34)+Math.random()*24)})).then(function(){busy=false;onResize()})})}
+Promise.all(tiles.map(function(t){return run(t,st[t.pi],t.col*(GC>8?11:18)+t.row*(GR>4?13:22)+Math.random()*20)})).then(function(){busy=false;onResize()})})}
 if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(c);
 Promise.all(all.map(load)).then(function(){build();if(window.ResizeObserver)new ResizeObserver(onResize).observe(c);else window.addEventListener('resize',onResize);if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidden)return;k=(k+1)%sets.length;tiles.forEach(function(t){t.cur=sets[k][t.pi];paint(t.s1,t.cur,t,0);paint(t.s2,t.cur,t,1)})},4000)})})();});
 </script>
@@ -263,7 +263,7 @@ Promise.all(all.map(load)).then(function(){build();if(window.ResizeObserver)new 
 <button class="ac" type="button" data-a="nyc" aria-label="Open album: Unveiled, New York"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">Unveiled</h3><span class="m">New York · 03/27/2026 · 17 photos</span></span></button>
 </div>
 <div class="ab" id="ab" hidden><button type="button" id="back">← All albums</button><div class="hd"><h3 class="serif" id="abt"></h3><span class="m" id="abm"></span></div><div class="jp"><button type="button" id="jph">Photos</button><button type="button" id="jvd">Videos</button></div></div>
-<div class="gal" id="g-hl" data-t="Overview" data-m="Boston &amp; New York · 2026 · 13 events" data-cap="Overview" hidden>
+<div class="gal" id="g-hl" data-t="Overview" data-m="Best frames from every night" data-cap="Overview" hidden>
 <div class="sh" id="ph-hl"><h4 class="serif">Photos</h4><span>41</span></div>
 <div class="hl" id="hl">
 <button class="hli" type="button" style="--r:1.4993" data-cap="Ruze &amp; George · 11/22/2026" data-k="dyg" aria-label="Open highlight: Ruze &amp; George"><img decoding="async" loading="lazy" src="img/hl/dyg-32.jpg" data-full="img/full/dyg-32.jpg" alt="Province 44 event photo 32" width="1000" height="667"><span>Ruze &amp; George</span></button>
@@ -678,7 +678,7 @@ Promise.all(all.map(load)).then(function(){build();if(window.ResizeObserver)new 
 (function(){
 var $=function(i){return document.getElementById(i)},lb=$('lb'),im=lb.querySelector('img'),cp=lb.querySelector('p'),alb=$('alb'),ab=$('ab'),sub=$('wsub'),W=$('work'),btns=[],cur=0,open=null,cap='';
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,BH=RM?'auto':'smooth';
-var SUB='Event and nightlife photography in Boston and New York.';
+var SUB='Best frames from every night.';
 [].forEach.call(alb.querySelectorAll('.ac'),function(c){var g=$('g-'+c.dataset.a);if(!g)return;var all=g.querySelectorAll('.gi img'),s=all[Math.min(+g.dataset.cover||0,all.length-1)];if(s){var ci=c.querySelector('img');ci.src=s.src;ci.alt=(g.dataset.t||'')+' event photography, '+((g.dataset.m||'').split(' · ')[0]||'Boston')+' (Maximilian Lusser)'}c.addEventListener('click',function(){lastCard=c;openAlbum(c.dataset.a)})});
 var lastCard=null,prevY=null;if('scrollRestoration' in history)history.scrollRestoration='manual';
 var H=!!(window.history&&history.pushState);
