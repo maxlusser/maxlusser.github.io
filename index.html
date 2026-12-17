@@ -44,7 +44,7 @@ a,button,video,.hli{touch-action:manipulation;-webkit-tap-highlight-color:transp
 #contact .pa a:hover{background:var(--acc-deep);border-color:var(--acc)}
 @media(max-width:520px){#contact dd .pn{display:block;margin:0 0 10px}}
 section[id]{scroll-margin-top:24px}
-@media(max-width:520px){header{gap:10px;align-items:flex-start;padding-top:4px;padding-bottom:4px}header nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 14px}header a{margin-left:0;padding:10px 0;display:inline-block}}
+@media(max-width:520px){header{flex-direction:column;align-items:center;gap:2px;padding:12px 4vw 2px;border-bottom:1px solid rgba(143,137,125,.22)}header a.brand{margin:0;padding:4px 0;font-size:12px;letter-spacing:.2em}header nav{display:flex;width:100%;justify-content:space-between}header nav a{margin:0;padding:11px 0;display:inline-block;font-size:10.5px;letter-spacing:.09em}}
 .hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;padding:calc(4vh + 28px) 5vw calc(4vh + 40px);position:relative;overflow:hidden}
 .hero h1{font-size:clamp(48px,13vw,190px);line-height:.9;margin:0;letter-spacing:-.03em}
 .hero h1 em{color:var(--acc)}
@@ -134,13 +134,13 @@ footer .rights{max-width:52ch}
 .hlc .fbd{position:absolute;inset:5px;display:grid;gap:0;background:#000}
 .hlc .ft>b{position:absolute;inset:0;z-index:4;pointer-events:none}
 .hlc .ft{position:relative;perspective:420px;overflow:hidden;background:#0b0a08}
-.hlc .ft>.s1,.hlc .ft>.s2{box-shadow:inset 0 0 0 .5px rgba(0,0,0,.24)}
+.hlc .ft>.s1,.hlc .ft>.s2{box-shadow:inset 0 0 0 .5px rgba(0,0,0,.15)}
 .hlc .ft>i{position:absolute;left:0;right:0;height:50%;background-repeat:no-repeat;background-color:#0b0a08;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform}
 .hlc .ft>.s1,.hlc .ft>.fa{top:0}.hlc .ft>.s2,.hlc .ft>.fb{bottom:0}
 .hlc .ft>.fa{transform-origin:50% 100%;z-index:2}.hlc .ft>.fb{transform-origin:50% 0;z-index:2}
 .hlc .ft::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:rgba(0,0,0,.18);z-index:3;pointer-events:none}
 .hlc::before,.hlc::after{content:"";position:absolute;width:18px;height:18px;border:2.5px solid #a9c45c;filter:drop-shadow(0 0 4px rgba(169,196,92,.45));z-index:2;pointer-events:none}
-.hlc::before{top:14px;left:14px;border-right:0;border-bottom:0}.hlc::after{bottom:14px;right:14px;border-left:0;border-top:0}
+.hlc::before{top:3px;left:3px;border-right:0;border-bottom:0}.hlc::after{bottom:3px;right:3px;border-left:0;border-top:0}
 .ac:hover .hlc img{transform:none}
 
 .ac:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
@@ -163,12 +163,12 @@ body.ina #work{padding-top:34px;min-height:70vh}
 #back2:hover{background:var(--acc-deep)}
 #back2[hidden]{display:none}
 .ac.ov{grid-column:1/-1}
-.ac.ov .im{aspect-ratio:2/1}
+.ac.ov .im{aspect-ratio:16/10}
 .adv{grid-column:1/-1;display:flex;align-items:center;gap:16px;margin:clamp(6px,1.5vw,18px) 0 -4px}
 .adv span{color:var(--acc);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
 .adv i{flex:1;height:1px;background:rgba(143,137,125,.45)}
 .adv b{color:#b3ada2;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-@media(max-width:720px){.ac.ov .im{aspect-ratio:3/2}.adv{margin:4px 0 -6px}}
+@media(max-width:720px){.ac.ov .im{aspect-ratio:auto;height:min(calc(100svh - 170px),160vw);min-height:420px}.adv{margin:4px 0 -6px}}
 
 .ab{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin:0 0 26px;padding-bottom:18px;border-bottom:1px solid var(--mut)}
 .ab button{background:none;border:1px solid currentColor;color:inherit;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;cursor:pointer;min-height:40px}
@@ -189,6 +189,10 @@ body.ina #work{padding-top:34px;min-height:70vh}
 .ph.js::after{display:none}
 @media(max-width:860px){.ph{--T:180px;--g:5px}}
 @media(max-width:520px){.ph{--T:118px;--g:4px}}
+.ph.s1{--T:360px}.ph.s2{--T:300px}.ph.s3{--T:250px}.ph.s4{--T:215px}
+@media(max-width:860px){.ph.s1{--T:250px}.ph.s2{--T:210px}.ph.s3{--T:180px}.ph.s4{--T:150px}}
+@media(max-width:520px){.ph.s1{--T:175px}.ph.s2{--T:145px}.ph.s3{--T:118px}.ph.s4{--T:100px}}
+
 .gi{display:block;position:relative;flex:calc(var(--r)*100) 1 calc(var(--r)*var(--T));aspect-ratio:var(--r);padding:0;border:0;margin:0;background:var(--card);cursor:zoom-in;overflow:hidden;border-radius:2px}
 .gi img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .gi:hover img{transform:scale(1.03)}
@@ -240,58 +244,50 @@ var hl=document.getElementById('hl');if(hl)J(hl,'.hli');[].forEach.call(document
 </script>
 <script>document.addEventListener('DOMContentLoaded',function(){(function(){var c=document.querySelector('.hlc');if(!c||!c.animate)return;
 var POOL=c.dataset.pool.split('|').map(function(x){var a=x.split(':');return {n:a[0],e:a[0].split('-')[0],o:a[1],b:a[2]==='y'?'o':a[2],f:a[3]==='1'}});
-var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vis=true,busy=false,AR={},tiles=[],GC=0,GR=0,W=0,H=0,WIDE=true,LAY=null,lastT=-1,board=null;
-var T3=1/3,T6=2/3;
-var TW=[[[0,0,T3,1,'P'],[T3,0,T3,1,'P'],[T6,0,T3,1,'P']],
-[[0,0,T3,1,'P'],[T3,0,T6,1,'L']],
-[[0,0,T6,1,'L'],[T6,0,T3,1,'P']],
-[[0,0,T3,1,'P'],[T3,0,T3,1,'P'],[T6,0,T3,.5,'L'],[T6,.5,T3,.5,'L']],
-[[0,0,T3,.5,'L'],[0,.5,T3,.5,'L'],[T3,0,T3,1,'P'],[T6,0,T3,1,'P']],
-[[0,0,T3,1,'P'],[T3,0,T3,.5,'L'],[T3,.5,T3,.5,'L'],[T6,0,T3,1,'P']],
-[[0,0,T3,.5,'L'],[0,.5,T3,.5,'L'],[T3,0,T3,1,'P'],[T6,0,T3,.5,'L'],[T6,.5,T3,.5,'L']],
-[[0,0,T3,.5,'L'],[T3,0,T3,.5,'L'],[T6,0,T3,.5,'L'],[0,.5,T3,.5,'L'],[T3,.5,T3,.5,'L'],[T6,.5,T3,.5,'L']]];
-var TS=[[[0,0,.5,1,'P'],[.5,0,.5,.5,'L'],[.5,.5,.5,.5,'L']],
-[[0,0,.5,.5,'L'],[0,.5,.5,.5,'L'],[.5,0,.5,1,'P']],
-[[0,0,.5,1,'P'],[.5,0,.5,1,'P']],
-[[0,0,.5,.5,'L'],[.5,0,.5,.5,'L'],[0,.5,.5,.5,'L'],[.5,.5,.5,.5,'L']]];
-var Q={P:[],L:[]},RECENT=[];
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vis=true,busy=false,AR={},tiles=[],GC=0,GR=0,W=0,H=0,CW=0,CH=0,OX=0,OY=0,LAY=null,board=null,Q=[],RECENT=[],G=6;
 function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
 function url(p){return 'img/'+(p.f&&W>700?'full/':'')+p.n+'.jpg'}
-function take(o,ev,bc){if(Q[o].length<8)Q[o]=Q[o].concat(shuf(POOL.filter(function(p){return p.o===o&&RECENT.indexOf(p.n)<0&&Q[o].indexOf(p)<0})));
-for(var pass=0;pass<3;pass++)for(var i=0;i<Q[o].length;i++){var p=Q[o][i];if(ev[p.e]&&pass<2)continue;if(bc[p.b]>=2&&pass<1)continue;Q[o].splice(i,1);ev[p.e]=1;bc[p.b]=(bc[p.b]||0)+1;RECENT.push(p.n);if(RECENT.length>40)RECENT.shift();return p}
-return POOL[Math.random()*POOL.length|0]}
-function newLayout(){var TT=WIDE?TW:TS,ti;do{ti=Math.random()*TT.length|0}while(ti===lastT&&TT.length>1);lastT=ti;var ev={},bc={};
-return TT[ti].map(function(sl){var p=take(sl[4],ev,bc);return {x:sl[0],y:sl[1],w:sl[2],h:sl[3],u:url(p)}})}
-function load(u){return new Promise(function(r){if(AR[u]){r();return}var i=new Image();i.onload=function(){AR[u]=i.naturalWidth/i.naturalHeight;(i.decode?i.decode():Promise.resolve()).then(r,r)};i.onerror=function(){AR[u]=0;r()};i.src=u})}
-function cellsOf(sl){return [Math.round(sl.x*GC),Math.round(sl.y*GR),Math.round((sl.x+sl.w)*GC),Math.round((sl.y+sl.h)*GR)]}
-function slotFor(L,ci,ri){for(var i=0;i<L.length;i++){var q=cellsOf(L[i]);if(ci>=q[0]&&ci<q[2]&&ri>=q[1]&&ri<q[3])return L[i]}return L[0]}
-function paint(el,v,t,half){if(typeof v==='string'){el.style.backgroundImage='linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 55%,rgba(0,0,0,.22))';el.style.backgroundColor=v;el.style.backgroundSize='100% 200%';el.style.backgroundPosition=half?'0 100%':'0 0';return}
-el.style.backgroundColor='';var q=cellsOf(v),cw=W/GC,ch=H/GR,sx=q[0]*cw,sy=q[1]*ch,sw=(q[2]-q[0])*cw,sh=(q[3]-q[1])*ch,a=AR[v.u]||1.5,bw,bh,ox,oy;
-if(a>sw/sh){bh=sh;bw=sh*a;ox=(sw-bw)/2;oy=0}else{bw=sw;bh=sw/a;ox=0;oy=(sh-bh)*.42}
-el.style.backgroundImage='url("'+v.u+'")';el.style.backgroundSize=bw.toFixed(1)+'px '+bh.toFixed(1)+'px';el.style.backgroundPosition=(sx+ox-t.ci*cw).toFixed(1)+'px '+(sy+oy-t.ri*ch-(half?ch/2:0)).toFixed(1)+'px'}
-function edges(t,v){if(typeof v==='string'){t.gb.style.boxShadow='';return}var q=cellsOf(v),sh=[];if(t.ci===q[2]-1&&q[2]<GC)sh.push('inset -2px 0 0 #000');if(t.ri===q[3]-1&&q[3]<GR)sh.push('inset 0 -2px 0 #000');if(t.ci===q[0]&&q[0]>0)sh.push('inset 1px 0 0 #000');if(t.ri===q[1]&&q[1]>0)sh.push('inset 0 1px 0 #000');t.gb.style.boxShadow=sh.join(',')}
-var CW=0,CH=0,OX=0,OY=0;function dims(){var r=c.getBoundingClientRect(),w=r.width-10,h=r.height-10;var wide=w/h>1.75,tg=w>700?52:30,cols=Math.round(w/tg);cols=wide?Math.max(9,Math.round(cols/3)*3):Math.max(8,Math.round(cols/2)*2);var rows=Math.max(4,Math.round(h/(w/cols)/2)*2);CW=Math.floor(w/cols);CH=Math.floor(h/rows);W=CW*cols;H=CH*rows;OX=5+Math.floor((w-W)/2);OY=5+Math.floor((h-H)/2);return [cols,rows,wide]}
-function build(){var d=dims();var wasWide=WIDE;GC=d[0];GR=d[1];WIDE=d[2];if(!LAY||wasWide!==WIDE)return false;
-if(board)board.remove();board=document.createElement('span');board.className='fbd';board.style.gridTemplateColumns='repeat('+GC+','+CW+'px)';board.style.gridTemplateRows='repeat('+GR+','+CH+'px)';board.style.left=OX+'px';board.style.top=OY+'px';board.style.right='auto';board.style.bottom='auto';board.style.width=W+'px';board.style.height=H+'px';tiles=[];
-for(var ri=0;ri<GR;ri++)for(var ci=0;ci<GC;ci++){var el=document.createElement('span');el.className='ft';var s1=document.createElement('i'),s2=document.createElement('i'),gb=document.createElement('b');s1.className='s1';s2.className='s2';el.appendChild(s1);el.appendChild(s2);el.appendChild(gb);board.appendChild(el);
-var t={el:el,s1:s1,s2:s2,gb:gb,ci:ci,ri:ri};t.cur=slotFor(LAY,ci,ri);tiles.push(t)}
-c.appendChild(board);tiles.forEach(function(t){paint(t.s1,t.cur,t,0);paint(t.s2,t.cur,t,1);edges(t,t.cur)});var fb=c.querySelector('.hfb');if(fb)fb.remove();return true}
-function first(){var d=dims();GC=d[0];GR=d[1];WIDE=d[2];var L=newLayout();return Promise.all(L.map(function(s){return load(s.u)})).then(function(){LAY=L;build()})}
-function onResize(){if(busy||!LAY)return;var d=dims();if(d[2]!==WIDE){WIDE=d[2];var L=newLayout();Promise.all(L.map(function(s){return load(s.u)})).then(function(){LAY=L;build()})}else if(d[0]!==GC||d[1]!==GR||board&&board.style.width!==W+'px')build();else tiles.forEach(function(t){paint(t.s1,t.cur,t,0);paint(t.s2,t.cur,t,1)})}
+function arOf(p){return AR[url(p)]||(p.o==='P'?2/3:1.5)}
+function refill(){Q=Q.concat(shuf(POOL.filter(function(p){return RECENT.indexOf(p.n)<0&&Q.indexOf(p)<0})))}
+function rowsFor(ph,r){var n=ph.length,best=null;function rec(st,left,acc){if(left===1){var parts=acc.concat([[st,n]]);ev(parts);return}for(var e=st+1;e<=n-left+1;e++)rec(e,left-1,acc.concat([[st,e]]))}
+function ev(parts){var rows=parts.map(function(pp){var sa=0;for(var i=pp[0];i<pp[1];i++)sa+=ph[i].ar;var k=pp[1]-pp[0];return {s:pp[0],e:pp[1],h:(W-(k-1)*G)/sa}});var tot=rows.reduce(function(a,b){return a+b.h},0)+(rows.length-1)*G;var sc=Math.min(1,(H-(rows.length-1)*G)/(tot-(rows.length-1)*G));
+var mn=Math.min.apply(null,rows.map(function(x){return x.h})),mx=Math.max.apply(null,rows.map(function(x){return x.h}));var area=0;rows.forEach(function(x){area+=x.h*sc*(W*sc)});var fill=area/(W*H);var score=fill-.08*(mx/mn-1);if(!best||score>best.score)best={rows:rows,sc:sc,score:score,fill:fill}}
+rec(0,r,[]);return best}
+function newLayout(){if(Q.length<20)refill();var wide=W/H>1.2,nmin=wide?5:5,nmax=wide?8:7,best=null;
+for(var a=0;a<60;a++){var n=nmin+(Math.random()*(nmax-nmin+1)|0),win=Q.slice(0,Math.min(Q.length,20)),ev={},ph=[];shuf(win.slice()).forEach(function(p){if(ph.length<n&&!ev[p.e]){ev[p.e]=1;ph.push({p:p,ar:arOf(p)})}});if(ph.length<3)continue;
+for(var r=1;r<=Math.min(4,ph.length);r++){var b=rowsFor(ph,r);if(b&&(!best||b.score>best.score)){best=b;best.ph=ph}}}
+var sc=best.sc,ph=best.ph,rows=best.rows,tot=0;rows.forEach(function(x){tot+=x.h*sc});tot+=(rows.length-1)*G;var y=(H-tot)/2,slots=[];
+rows.forEach(function(rw){var h=rw.h*sc,k=rw.e-rw.s,wsum=0;for(var i=rw.s;i<rw.e;i++)wsum+=ph[i].ar*h;wsum+=(k-1)*G;var x=(W-wsum)/2;for(i=rw.s;i<rw.e;i++){var w=ph[i].ar*h;slots.push({x:x,y:y,w:w,h:h,u:url(ph[i].p)});x+=w+G}y+=h+G});
+ph.forEach(function(o){var i=Q.indexOf(o.p);if(i>=0)Q.splice(i,1);RECENT.push(o.p.n)});RECENT=RECENT.slice(-40);slots.fill_=best.fill;return slots}
+var PX={};function sample(u,i){try{var w=36,h=Math.max(1,Math.round(36/AR[u])),cv=document.createElement('canvas');cv.width=w;cv.height=h;var x=cv.getContext('2d');x.drawImage(i,0,0,w,h);PX[u]={w:w,h:h,d:x.getImageData(0,0,w,h).data}}catch(e){}}
+function load(u){return new Promise(function(r){if(AR[u]){r();return}var i=new Image();i.onload=function(){AR[u]=i.naturalWidth/i.naturalHeight;sample(u,i);(i.decode?i.decode():Promise.resolve()).then(r,r)};i.onerror=function(){AR[u]=0;r()};i.src=u})}
+function tcol(L,t){var cx=t.ci*CW+CW/2,cy=t.ri*CH+CH/2;for(var i=0;i<L.length;i++){var s=L[i];if(cx>=s.x&&cx<s.x+s.w&&cy>=s.y&&cy<s.y+s.h){var p=PX[s.u];if(!p)return 'rgb(30,29,27)';var px=Math.min(p.w-1,Math.floor((cx-s.x)/s.w*p.w)),py=Math.min(p.h-1,Math.floor((cy-s.y)/s.h*p.h)),k=(py*p.w+px)*4;return 'rgb('+Math.round(p.d[k]*.86)+','+Math.round(p.d[k+1]*.86)+','+Math.round(p.d[k+2]*.86)+')'}}return null}
+function paint(el,v,t,half){var tx=t.ci*CW,ty=t.ri*CH+(half?CH/2:0),tw=CW,th=CH/2;
+if(typeof v==='string'){el.style.backgroundImage='linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 55%,rgba(0,0,0,.22))';el.style.backgroundColor=v;el.style.backgroundSize='100% 200%';el.style.backgroundPosition=half?'0 100%':'0 0';return}
+var im=[],sz=[],po=[];v.forEach(function(sl){if(sl.x<tx+tw&&sl.x+sl.w>tx&&sl.y<ty+th&&sl.y+sl.h>ty){im.push('url("'+sl.u+'")');sz.push(sl.w.toFixed(1)+'px '+sl.h.toFixed(1)+'px');po.push((sl.x-tx).toFixed(1)+'px '+(sl.y-ty).toFixed(1)+'px')}});
+el.style.backgroundColor='#000';el.style.backgroundImage=im.join(',')||'none';el.style.backgroundSize=sz.join(',');el.style.backgroundPosition=po.join(',')}
+function dims(){var r=c.getBoundingClientRect(),w=r.width-10,h=r.height-10,tg=w>700?50:27;var cols=Math.max(8,Math.round(w/tg)),rows=Math.max(6,Math.round(h/(w/cols)));CW=Math.floor(w/cols);CH=Math.floor(h/rows);if(CH%2)CH--;W=CW*cols;H=CH*rows;OX=5+Math.floor((w-W)/2);OY=5+Math.floor((h-H)/2);G=w>700?6:4;return [cols,rows]}
+function build(){var d=dims();GC=d[0];GR=d[1];if(board)board.remove();board=document.createElement('span');board.className='fbd';
+board.style.cssText='grid-template-columns:repeat('+GC+','+CW+'px);grid-template-rows:repeat('+GR+','+CH+'px);left:'+OX+'px;top:'+OY+'px;right:auto;bottom:auto;width:'+W+'px;height:'+H+'px';tiles=[];
+for(var ri=0;ri<GR;ri++)for(var ci=0;ci<GC;ci++){var el=document.createElement('span');el.className='ft';var s1=document.createElement('i'),s2=document.createElement('i');s1.className='s1';s2.className='s2';el.appendChild(s1);el.appendChild(s2);board.appendChild(el);tiles.push({el:el,s1:s1,s2:s2,ci:ci,ri:ri,cur:LAY})}
+c.appendChild(board);tiles.forEach(function(t){paint(t.s1,t.cur,t,0);paint(t.s2,t.cur,t,1)});var fb=c.querySelector('.hfb');if(fb)fb.remove()}
+function relayout(){dims();var L=newLayout();return Promise.all(L.map(function(s){return load(s.u)})).then(function(){LAY=L;build()})}
+var lastWH='';function onResize(){if(busy||!LAY)return;var r=c.getBoundingClientRect(),k=Math.round(r.width)+'x'+Math.round(r.height);if(k===lastWH)return;lastWH=k;relayout()}
 function flip(t,to,dur,sh){return new Promise(function(res){var from=t.cur,fa=document.createElement('i'),fb=document.createElement('i');fa.className='fa';fb.className='fb';
 paint(fa,from,t,0);paint(fb,to,t,1);paint(t.s1,to,t,0);t.el.appendChild(fa);var d1=dur*.46,d2=dur*.54;
 fa.animate(sh?[{transform:'rotateX(0deg)',filter:'brightness(1)'},{transform:'rotateX(-90deg)',filter:'brightness(.45)'}]:[{transform:'rotateX(0deg)'},{transform:'rotateX(-90deg)'}],{duration:d1,easing:'cubic-bezier(.55,0,.9,.6)',fill:'forwards'}).onfinish=function(){fa.remove();t.el.appendChild(fb);
 var an=fb.animate(sh?[{transform:'rotateX(90deg)',filter:'brightness(.5)'},{transform:'rotateX(-7deg)',filter:'brightness(1.06)',offset:.78},{transform:'rotateX(0deg)',filter:'brightness(1)'}]:[{transform:'rotateX(90deg)'},{transform:'rotateX(0deg)'}],{duration:d2,easing:'cubic-bezier(.2,.6,.35,1)',fill:'forwards'});
-an.onfinish=function(){paint(t.s2,to,t,1);fb.remove();t.cur=to;if(sh)edges(t,to);res()}}})}
+an.onfinish=function(){paint(t.s2,to,t,1);fb.remove();t.cur=to;res()}}})}
 var FLC=['#b4261d','#b4261d','#e2b42a','#e2b42a','#2e2c29'];function FC(){return FLC[Math.random()*FLC.length|0]}
-function run(t,seq,delay){return new Promise(function(r){setTimeout(function(){var ch=Promise.resolve();seq.forEach(function(v,i){var last=i===seq.length-1;ch=ch.then(function(){return flip(t,v,last?380:105,last)})});ch.then(r)},delay)})}
-var NX=null;function prep(){var L=newLayout();L.ready=Promise.all(L.map(function(s){return load(s.u)}));return L}
+function run(t,seq,delay){return new Promise(function(r){setTimeout(function(){var ch=Promise.resolve();seq.forEach(function(v,i){var last=i===seq.length-1;ch=ch.then(function(){return flip(t,v,last?560:230,last)})});ch.then(r)},delay)})}
+var NX=null,LAYP=null;function prep(){var L=newLayout();L.ready=Promise.all(L.map(function(s){return load(s.u)}));return L}
 function next(){if(busy||!vis||document.hidden||c.closest('[hidden]')||!LAY)return;var L=NX||prep();busy=true;
-L.ready.then(function(){if(L.some(function(s){return !AR[s.u]})){busy=false;NX=null;return}NX=prep();LAY=L;var RS=GR>6?24:40,CS=GC>12?14:24;
-Promise.all(tiles.map(function(t){var to=slotFor(L,t.ci,t.ri),r=Math.random(),q=r<.14?[FC(),to]:[to];return run(t,q,t.row*0+t.ri*RS+t.ci*CS+(Math.random()*110-30))})).then(function(){busy=false;onResize()})})}
+L.ready.then(function(){if(L.some(function(s){return !AR[s.u]})){busy=false;NX=null;return}NX=prep();LAY=L;var RS=GR>14?18:26,CS=GC>18?15:24;var OLD=LAYP||L;LAYP=L;
+Promise.all(tiles.map(function(t){var nc=tcol(L,t),oc=tcol(OLD,t);if(!nc&&!oc){t.cur=L;paint(t.s1,L,t,0);paint(t.s2,L,t,1);return Promise.resolve()}var q=[nc||'rgb(14,13,11)',L];return run(t,q,t.ri*RS+t.ci*CS+(Math.random()*50-25))})).then(function(){busy=false;onResize()})})}
 if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(c);
-first().then(function(){NX=prep();if(window.ResizeObserver)new ResizeObserver(onResize).observe(c);else window.addEventListener('resize',onResize);
-if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidden)return;var L=prep();L.ready.then(function(){LAY=L;tiles.forEach(function(t){t.cur=slotFor(L,t.ci,t.ri);paint(t.s1,t.cur,t,0);paint(t.s2,t.cur,t,1);edges(t,t.cur)})})},4000)})})();});</script>
+dims();var r0=c.getBoundingClientRect();lastWH=Math.round(r0.width)+'x'+Math.round(r0.height);
+relayout().then(function(){NX=prep();if(window.ResizeObserver)new ResizeObserver(onResize).observe(c);else window.addEventListener('resize',onResize);
+LAYP=LAY;if(!RM)setInterval(next,2500);else setInterval(function(){if(!vis||document.hidden)return;var L=prep();L.ready.then(function(){LAY=L;tiles.forEach(function(t){t.cur=L;paint(t.s1,L,t,0);paint(t.s2,L,t,1)})})},4000)})})();});</script>
 <div class="alb" id="alb">
 <button class="ac ov" type="button" data-a="hl" aria-label="Open album: Overview, 41 photos from 13 events"><span class="im hlc" data-pool="bcb-11:P:c:1|bcb-15:P:c:1|bcb-17:L:r:1|bos-07:P:r:1|bos-12:P:r:1|bos-13:L:r:1|bs2-05:L:r:1|clk-06:P:c:1|clk-17:P:r:1|cln-03:L:c:1|cln-10:L:o:1|cln-11:P:r:1|cln-12:P:c:1|dyg-09:P:o:1|dyg-13:L:o:1|dyg-14:P:r:1|dyg-32:L:r:1|dyg-33:L:r:1|hsp-01:P:r:1|hsp-02:P:r:1|hsp-05:P:r:1|hsp-06:L:r:1|ice-04:P:r:1|ice-19:P:r:1|ice-21:P:r:1|nyc-12:L:r:0|p44-01:L:r:0|p4d-02:P:r:1|p4d-13:L:r:1|p4d-34:L:r:1|sjb-06:P:y:1|sjb-12:L:c:1|sjb-13:P:o:1|sjb-14:P:r:1|sjb-15:P:o:1|vbs-02:L:c:0|vbs-04:L:c:0|vbs-11:L:o:1|vbs-12:L:o:0|vbs-13:P:r:0|nyc-04:L:r:0|nyc-15:P:o:0|bos-01:P:o:1|bos-04:P:r:1|bos-10:P:c:1|bos-11:P:r:1|clk-01:L:c:1|clk-02:P:c:1|clk-03:P:r:1|clk-08:P:c:1|clk-09:L:r:1|clk-14:L:r:1|clk-18:L:r:1|clk-21:P:r:1|clk-24:P:c:1|clk-25:P:c:1|clk-27:L:r:1|clk-30:L:o:1|bcb-01:P:r:1|bcb-03:P:r:1|bcb-05:P:o:1|bcb-09:P:r:1|bcb-14:P:r:1|bcb-16:L:r:1|cln-02:L:c:1|cln-04:P:c:1|cln-05:P:c:1|cln-06:P:c:1|cln-07:L:o:1|cln-09:P:o:1|cln-13:L:r:1|cln-14:P:r:1|cln-15:P:r:1|cln-17:P:c:1|cln-18:L:c:1|vbs-03:P:c:1|vbs-05:L:o:0|vbs-06:L:o:0|vbs-07:L:o:0|vbs-08:L:r:1|vbs-09:L:o:0|vbs-10:L:o:0|vbs-14:P:o:0|sjb-01:P:c:1|sjb-02:P:c:1|sjb-03:P:o:1|sjb-04:L:o:1|sjb-07:P:o:1|sjb-08:P:r:1|sjb-10:P:c:1|bs2-02:P:r:1|bs2-04:L:o:1|hsp-03:P:r:1|hsp-09:P:r:1|hsp-11:P:r:1|dyg-02:P:o:1|dyg-06:L:r:1|dyg-07:L:r:1|dyg-10:L:r:1|dyg-11:P:r:1|dyg-15:P:o:1|dyg-25:L:r:1|dyg-28:L:r:1|dyg-30:P:o:1|dyg-36:P:r:1|dyg-38:P:c:1|ice-01:L:r:1|ice-03:L:r:1|ice-14:L:r:1|ice-18:L:r:1|ice-20:P:r:1|ice-22:P:r:1|ice-27:L:r:1|ice-31:P:r:1|p4d-06:L:r:1|p4d-10:L:o:1|p4d-23:P:r:1|p4d-29:P:r:1"><img class="hfb" alt="" src="img/ov/vbs-12.jpg"></span><span class="t"><h3 class="serif">Overview</h3><span class="m">Best frames from every night</span></span></button>
 <div class="adv" aria-hidden="true"><span>Events</span><i></i><b>13 albums</b></div>
@@ -359,7 +355,7 @@ if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidd
 </div>
 <div class="gal" id="g-nyc" data-t="Unveiled" data-m="Unveiled, New York · 03/27/2026 · for Mmangione" data-cap="Unveiled NYC · 03/27/2026" data-cover="11" hidden>
 <div class="sh" id="ph-nyc"><h4 class="serif">Photos</h4><span>17</span></div>
-<div class="ph">
+<div class="ph s2">
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 1"><img decoding="async" src="img/nyc-01.jpg" alt="Man in a dark jacket and white tee standing in a dark hallway, lit by flash" loading="lazy" width="733" height="1100"></button>
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 2"><img decoding="async" src="img/nyc-02.jpg" alt="Man walking past a glowing V sign and a velvet rope at a night entrance" loading="lazy" width="733" height="1100"></button>
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 3"><img decoding="async" src="img/nyc-03.jpg" alt="Guest drinking a beer on a green velvet booth under hanging plants" loading="lazy" width="733" height="1100"></button>
@@ -381,7 +377,7 @@ if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidd
 </div>
 <div class="gal" id="g-bos" data-t="BSMNT" data-m="BSMNT, Boston · 03/27/2026 · for Mmangione and Jake Jordan" data-cap="BSMNT Boston · 03/27/2026" data-cover="11" hidden>
 <div class="sh" id="ph-bos"><h4 class="serif">Photos</h4><span>13</span></div>
-<div class="ph">
+<div class="ph s1">
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 1"><img decoding="async" src="img/bos-01.jpg" data-full="img/full/bos-01.jpg" alt="DJ seen from behind at the decks under a red LED ceiling" loading="lazy" width="733" height="1100"></button>
 <button class="gi" type="button" style="--r:1.5007" aria-label="Open photo 2"><img decoding="async" src="img/bos-02.jpg" data-full="img/full/bos-02.jpg" alt="Close crop of a white tee beside the mixer and red LED lights" loading="lazy" width="1100" height="733"></button>
 <button class="gi" type="button" style="--r:1.5007" aria-label="Open photo 3"><img decoding="async" src="img/bos-03.jpg" data-full="img/full/bos-03.jpg" alt="DJ mixing at the decks with red LED lights behind" loading="lazy" width="1100" height="733"></button>
@@ -399,7 +395,7 @@ if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidd
 </div>
 <div class="gal" id="g-clk" data-t="MOJO x The Clock Tavern" data-m="The Clock Tavern, Boston · 04/18/2026" data-cap="MOJO x The Clock Tavern · 04/18/2026" data-cover="25" hidden>
 <div class="sh" id="ph-clk"><h4 class="serif">Photos</h4><span>31</span></div>
-<div class="ph">
+<div class="ph s3">
 <button class="gi" type="button" style="--r:1.5007" aria-label="Open photo 1"><img decoding="async" src="img/clk-01.jpg" data-full="img/full/clk-01.jpg" alt="Clock Tavern storefront on West Broadway with a MOJO Boston Music Festival banner and three guys outside" loading="lazy" width="1100" height="733"></button>
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 2"><img decoding="async" src="img/clk-02.jpg" data-full="img/full/clk-02.jpg" alt="Bar interior with chandeliers, a framed flag and MOJO festival banners under blue light" loading="lazy" width="733" height="1100"></button>
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 3"><img decoding="async" src="img/clk-03.jpg" data-full="img/full/clk-03.jpg" alt="MOJO caps, stickers and festival posters laid out on a table" loading="lazy" width="733" height="1100"></button>
@@ -435,7 +431,7 @@ if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidd
 </div>
 <div class="gal" id="g-bcb" data-t="Boat Cruise Boston x Joyanonymous" data-m="Boat Cruise Boston, Boston · 05/20/2026" data-cap="Boat Cruise Boston x Joyanonymous · 05/20/2026" data-cover="14" hidden>
 <div class="sh" id="ph-bcb"><h4 class="serif">Photos</h4><span>19</span></div>
-<div class="ph">
+<div class="ph s2">
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 1"><img decoding="async" src="img/bcb-01.jpg" data-full="img/full/bcb-01.jpg" alt="Two guests chatting on the deck under the Boat Cruise Boston neon sign, one in a College tank and backwards cap" loading="lazy" width="733" height="1100"></button>
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 2"><img decoding="async" src="img/bcb-02.jpg" data-full="img/full/bcb-02.jpg" alt="Guests signing a birthday shirt with markers on the deck" loading="lazy" width="733" height="1100"></button>
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 3"><img decoding="async" src="img/bcb-03.jpg" data-full="img/full/bcb-03.jpg" alt="Back of a red Event Staff jacket with the crowd out of focus ahead" loading="lazy" width="733" height="1100"></button>
@@ -459,7 +455,7 @@ if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidd
 </div>
 <div class="gal" id="g-cln" data-t="Boat Cruise Boston x Cloonee" data-m="Boat Cruise Boston, Boston · 05/30/2026" data-cap="Boat Cruise Boston x Cloonee · 05/30/2026" data-cover="18" hidden>
 <div class="sh" id="ph-cln"><h4 class="serif">Photos</h4><span>26</span></div>
-<div class="ph">
+<div class="ph s3">
 <button class="gi" type="button" style="--r:1.5007" aria-label="Open photo 1"><img decoding="async" src="img/cln-01.jpg" data-full="img/full/cln-01.jpg" alt="Airplane in silhouette beside the ship&#x27;s A-frame mast against a deep blue sunset sky" loading="lazy" width="1100" height="733"></button>
 <button class="gi" type="button" style="--r:1.5007" aria-label="Open photo 2"><img decoding="async" src="img/cln-02.jpg" data-full="img/full/cln-02.jpg" alt="Jet passing through the mast frame in golden light above the silhouetted crowd" loading="lazy" width="1100" height="733"></button>
 <button class="gi" type="button" style="--r:1.5007" aria-label="Open photo 3"><img decoding="async" src="img/cln-03.jpg" data-full="img/full/cln-03.jpg" alt="Close-up of a yellow cap with a white logo, hand tipping the brim" loading="lazy" width="1100" height="733"></button>
@@ -490,7 +486,7 @@ if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidd
 </div>
 <div class="gal" id="g-vbs" data-t="View Boston x Sunsetviews" data-m="View Boston, Boston · 06/27/2026 · for Mmangione, Charleybacker, and mob.music" data-cap="View Boston x Sunsetviews · 06/27/2026" data-cover="1" hidden>
 <div class="sh" id="ph-vbs"><h4 class="serif">Photos</h4><span>14</span></div>
-<div class="ph">
+<div class="ph s1">
 <button class="gi" type="button" style="--r:1.5007" aria-label="Open photo 1"><img decoding="async" src="img/vbs-01.jpg" alt="DJ at the decks at dusk with the Boston skyline and the Hancock tower behind him" loading="lazy" width="1100" height="733"></button>
 <button class="gi" type="button" style="--r:1.5007" aria-label="Open photo 2"><img decoding="async" src="img/vbs-02.jpg" alt="DJ in a denim jacket mid-mix against a dusk sky" loading="lazy" width="1100" height="733"></button>
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 3"><img decoding="async" src="img/vbs-03.jpg" data-full="img/full/vbs-03.jpg" alt="DJ at rooftop decks beside a glass railing, the river and city below heavy clouds" loading="lazy" width="733" height="1100"></button>
@@ -514,7 +510,7 @@ if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidd
 </div>
 <div class="gal" id="g-sjb" data-t="Sojuba x MOJO" data-m="Sojuba, Boston · 08/08/2026" data-cap="Sojuba x MOJO · 08/08/2026" data-cover="4" hidden>
 <div class="sh" id="ph-sjb"><h4 class="serif">Photos</h4><span>15</span></div>
-<div class="ph">
+<div class="ph s1">
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 1"><img decoding="async" src="img/sjb-01.jpg" data-full="img/full/sjb-01.jpg" alt="DJ booth under the MOJO neon sign with Fenway Park behind and guests smiling on the deck" loading="lazy" width="733" height="1100"></button>
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 2"><img decoding="async" src="img/sjb-02.jpg" data-full="img/full/sjb-02.jpg" alt="DJ in a Red Sox jersey looking up from the mixer, Fenway light tower behind him" loading="lazy" width="733" height="1100"></button>
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 3"><img decoding="async" src="img/sjb-03.jpg" data-full="img/full/sjb-03.jpg" alt="Close-up of a DJ in a Red Sox jersey and sunglasses working the mixer" loading="lazy" width="733" height="1100"></button>
@@ -534,7 +530,7 @@ if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidd
 </div>
 <div class="gal" id="g-bs2" data-t="BSMNT" data-m="BSMNT, Boston · 09/11/2026 · for Dew Galvin and nablermusic" data-cap="BSMNT · 09/11/2026" data-cover="0" hidden>
 <div class="sh" id="ph-bs2"><h4 class="serif">Photos</h4><span>8</span></div>
-<div class="ph">
+<div class="ph s1">
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 1"><img decoding="async" src="img/bs2-01.jpg" data-full="img/full/bs2-01.jpg" alt="Blurred DJ in a pink shirt at the decks in a dark room" loading="lazy" width="733" height="1100"></button>
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 2"><img decoding="async" src="img/bs2-02.jpg" data-full="img/full/bs2-02.jpg" alt="DJ in side profile in a pink shirt behind the decks" loading="lazy" width="733" height="1100"></button>
 <button class="gi" type="button" style="--r:1.5007" aria-label="Open photo 3"><img decoding="async" src="img/bs2-03.jpg" data-full="img/full/bs2-03.jpg" alt="DJ in a Hellbent shirt under scattered red lights" loading="lazy" width="1100" height="733"></button>
@@ -550,7 +546,7 @@ if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidd
 </div>
 <div class="gal" id="g-hsp" data-t="MOJO x High Street Place" data-m="High Street Place, Boston · 10/31/2026 · for Jaysync Music" data-cap="MOJO x High Street Place · 10/31/2026" data-cover="5" hidden>
 <div class="sh" id="ph-hsp"><h4 class="serif">Photos</h4><span>11</span></div>
-<div class="ph">
+<div class="ph s1">
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 1"><img decoding="async" src="img/hsp-01.jpg" data-full="img/full/hsp-01.jpg" alt="MOJO neon logo glowing red over the crowd and stage lights" loading="lazy" width="733" height="1100"></button>
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 2"><img decoding="async" src="img/hsp-02.jpg" data-full="img/full/hsp-02.jpg" alt="DJ in a knit hat with one arm raised under red stage lights" loading="lazy" width="733" height="1100"></button>
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 3"><img decoding="async" src="img/hsp-03.jpg" data-full="img/full/hsp-03.jpg" alt="MOJO logo between red drapes above a silhouetted crowd" loading="lazy" width="733" height="1100"></button>
@@ -569,7 +565,7 @@ if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidd
 </div>
 <div class="gal" id="g-p44" data-t="Province 44" data-m="Province 44, Boston · Not artist approved" data-cap="Province 44 · Not artist approved" data-cover="0" hidden>
 <div class="sh" id="ph-p44"><h4 class="serif">Photos</h4><span>19</span></div>
-<div class="ph">
+<div class="ph s2">
 <button class="gi" type="button" style="--r:1.5007" aria-label="Open photo 1"><img decoding="async" src="img/p44-01.jpg" alt="Province 44 neon sign in red long-exposure light beside a stage light" loading="lazy" width="1100" height="733"></button>
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 2"><img decoding="async" src="img/p44-02b.jpg" alt="Province 44 event photo 1" loading="lazy" width="733" height="1100"></button>
 <button class="gi" type="button" style="--r:0.6664" aria-label="Open photo 3"><img decoding="async" src="img/p44-03b.jpg" alt="Province 44 event photo 2" loading="lazy" width="733" height="1100"></button>
@@ -596,7 +592,7 @@ if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidd
 </div>
 <div class="gal" id="g-dyg" data-t="Ruze &amp; George" data-m="Province 44, Boston · 11/22/2026 · for @ruzeuk &amp; @georgesmeddles · Leica Q, Sony a7 IV" data-cap="Ruze &amp; George · 11/22/2026" data-cover="31" hidden>
 <div class="sh" id="ph-dyg"><h4 class="serif">Photos</h4><span>39</span></div>
-<div class="ph">
+<div class="ph s4">
 <button class="gi" type="button" style="--r:1.4993" aria-label="Open photo 1"><img decoding="async" src="img/dyg-01.jpg" data-full="img/full/dyg-01.jpg" alt="Province 44 event photo 1" loading="lazy" width="1000" height="667"></button>
 <button class="gi" type="button" style="--r:0.667" aria-label="Open photo 2"><img decoding="async" src="img/dyg-02.jpg" data-full="img/full/dyg-02.jpg" alt="Province 44 event photo 2" loading="lazy" width="667" height="1000"></button>
 <button class="gi" type="button" style="--r:0.667" aria-label="Open photo 3"><img decoding="async" src="img/dyg-03.jpg" data-full="img/full/dyg-03.jpg" alt="Province 44 event photo 3" loading="lazy" width="667" height="1000"></button>
@@ -640,7 +636,7 @@ if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidd
 </div>
 <div class="gal" id="g-ice" data-t="Tommy Phillips, Province 44 Museum of Ice Cream Pop-Up" data-m="Museum of Ice Cream, Seaport, Boston · 12/05/2026 · for Tommy Phillips, with Province 44" data-cap="Tommy Phillips, Province 44 Museum of Ice Cream Pop-Up · 12/05/2026" data-cover="2" hidden>
 <div class="sh" id="ph-ice"><h4 class="serif">Photos</h4><span>32</span></div>
-<div class="ph">
+<div class="ph s3">
 <button class="gi" type="button" style="--r:0.854" aria-label="Open photo 1"><img decoding="async" src="img/ice-04.jpg" data-full="img/full/ice-04.jpg" alt="Museum of Ice Cream event photo 1" loading="lazy" width="854" height="1000"></button>
 <button class="gi" type="button" style="--r:1.4993" aria-label="Open photo 2"><img decoding="async" src="img/ice-06.jpg" data-full="img/full/ice-06.jpg" alt="Museum of Ice Cream event photo 2" loading="lazy" width="1000" height="667"></button>
 <button class="gi" type="button" style="--r:1.4993" aria-label="Open photo 3"><img decoding="async" src="img/ice-14.jpg" data-full="img/full/ice-14.jpg" alt="Museum of Ice Cream event photo 3" loading="lazy" width="1000" height="667"></button>
@@ -682,7 +678,7 @@ if(!RM)setInterval(next,2000);else setInterval(function(){if(!vis||document.hidd
 </div>
 <div class="gal" id="g-p4d" data-t="Tommy Phillips All Night" data-m="Province 44, Boston · 12/05/2026 · for Tommy Phillips (all-night set)" data-cap="Tommy Phillips All Night · 12/05/2026" data-cover="35" hidden>
 <div class="sh" id="ph-p4d"><h4 class="serif">Photos</h4><span>36</span></div>
-<div class="ph">
+<div class="ph s4">
 <button class="gi" type="button" style="--r:1.2658" aria-label="Open photo 1"><img decoding="async" src="img/p4d-13.jpg" data-full="img/full/p4d-13.jpg" alt="Province 44 event photo 1" loading="lazy" width="1000" height="790"></button>
 <button class="gi" type="button" style="--r:0.565" aria-label="Open photo 2"><img decoding="async" src="img/p4d-09.jpg" data-full="img/full/p4d-09.jpg" alt="Province 44 event photo 2" loading="lazy" width="565" height="1000"></button>
 <button class="gi" type="button" style="--r:1.4993" aria-label="Open photo 3"><img decoding="async" src="img/p4d-04.jpg" data-full="img/full/p4d-04.jpg" alt="Province 44 event photo 3" loading="lazy" width="1000" height="667"></button>
