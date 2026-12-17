@@ -213,7 +213,7 @@ body.ina #work{padding-top:34px;min-height:70vh}
 #lbx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:18px}
 #lb .nv{position:absolute;top:50%;transform:translateY(-50%);min-width:48px;font-size:18px}
 #lbp{left:14px}#lbn{right:14px}
-@media(max-width:720px){#lb{padding:calc(64px + env(safe-area-inset-top,0px)) 8px 20px}#lb .nv{top:auto;bottom:16px;transform:none}#lb p{margin-bottom:56px}}
+@media(max-width:720px){#lb.on{display:grid;grid-template-columns:1fr 1fr;align-content:center;justify-items:center;column-gap:16px;row-gap:16px;padding:calc(66px + env(safe-area-inset-top,0px)) 8px calc(28px + env(safe-area-inset-bottom,0px))}#lb img{grid-column:1/3;grid-row:1;max-height:calc(100svh - 250px)}#lb .nv{position:static;transform:none;grid-row:2;min-width:72px;min-height:52px;font-size:20px}#lbp{grid-column:1;justify-self:end}#lbn{grid-column:2;justify-self:start}#lb p{grid-column:1/3;grid-row:3;margin:0;padding:0 12px}}
 .hl{--T:196px;--g:6px;display:flex;flex-wrap:wrap;gap:var(--g)}
 .hl::after{content:"";flex-grow:1000000}
 .hl.js .hli,.ph.js .gi{flex:none;max-height:none;aspect-ratio:auto}.hl.js::after{display:none}
