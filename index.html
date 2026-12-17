@@ -160,6 +160,7 @@ footer .rights{max-width:52ch}
 .hl .hli:hover img{filter:none;transform:scale(1.035)}
 .hli:hover span,.hli:focus-visible span{opacity:1;transform:none}
 .hli:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hli img{opacity:1}.hli.sw img{opacity:0;transition:opacity .35s ease}
 @media(max-width:860px){.hl{--T:150px;--g:5px}}
 @media(max-width:520px){.hl{--T:100px;--g:4px}.hls{margin-bottom:48px}}
 @media(hover:none){.hl:hover .hli img{filter:none}.hli span{display:none}}
@@ -219,6 +220,21 @@ rows.forEach(function(r){var sr=0,k=r[1]-r[0];for(var j=r[0];j<r[1];j++)sr+=R[j]
 hl.classList.add('js')}
 lay();if(window.ResizeObserver)new ResizeObserver(lay).observe(hl);else window.addEventListener('resize',lay);
 var hs=document.getElementById('hls');if(hs&&window.MutationObserver)new MutationObserver(function(){if(!hs.hidden){lw=0;lay()}}).observe(hs,{attributes:true,attributeFilter:['hidden']})})();
+</script>
+<script>(function(){var hl=document.getElementById('hl'),hs=document.getElementById('hls');if(!hl||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+var it=[].slice.call(hl.querySelectorAll('.hli')),vis=true,hov=null;
+function R(b){return parseFloat(b.style.getPropertyValue('--r'))||1}
+if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(hl);
+hl.addEventListener('mouseover',function(e){hov=e.target.closest('.hli')});hl.addEventListener('mouseleave',function(){hov=null});
+function swap(a,b){var ia=a.querySelector('img'),ib=b.querySelector('img'),sa=a.querySelector('span'),sb=b.querySelector('span');
+['src','alt','data-full'].forEach(function(k){var x=ia.getAttribute(k),y=ib.getAttribute(k);if(y===null)ia.removeAttribute(k);else ia.setAttribute(k,y);if(x===null)ib.removeAttribute(k);else ib.setAttribute(k,x)});
+['data-cap','data-k','aria-label'].forEach(function(k){var x=a.getAttribute(k);a.setAttribute(k,b.getAttribute(k));b.setAttribute(k,x)});var t=sa.textContent;sa.textContent=sb.textContent;sb.textContent=t}
+function tick(){if(!vis||document.hidden||hs.hidden||(document.getElementById('lb')||{classList:{contains:function(){}}}).classList.contains('on'))return;
+var c=it.filter(function(b){return b!==hov&&!b.classList.contains('sw')});if(c.length<2)return;
+for(var n=0;n<30;n++){var a=c[Math.random()*c.length|0],ra=R(a),m=c.filter(function(b){return b!==a&&Math.abs(R(b)/ra-1)<.03});if(!m.length)continue;var b=m[Math.random()*m.length|0];break}
+if(!b)return;var pre=new Image();pre.src=b.querySelector('img').src;var pre2=new Image();pre2.src=a.querySelector('img').src;
+a.classList.add('sw');b.classList.add('sw');setTimeout(function(){swap(a,b);setTimeout(function(){a.classList.remove('sw');b.classList.remove('sw')},40)},380)}
+setInterval(tick,2000)})();
 </script>
 <div class="alb" id="alb">
 <button class="ac" type="button" data-a="ice" aria-label="Open album: Tommy Phillips, Province 44 Museum of Ice Cream Pop-Up, 12/05/2026"><span class="im"><img alt=""></span><span class="t"><h3 class="serif">Tommy Phillips, Province 44 Museum of Ice Cream Pop-Up</h3><span class="m">Museum of Ice Cream, Seaport, Boston · 12/05/2026 · 32 photos · 3 videos</span></span></button>
