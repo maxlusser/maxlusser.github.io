@@ -46,20 +46,6 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 .go .tm{animation:gl .6s .3s cubic-bezier(.6,0,.9,.5) forwards}@keyframes gl{to{transform:translateX(-110vw)}}
 .go .ts{animation:gr .6s .3s cubic-bezier(.6,0,.9,.5) forwards}@keyframes gr{to{transform:translateX(110vw)}}
 
-#site{animation:in .5s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{transform:translateY(40px);opacity:0}}
-#site h1,#site h2,#site h3{font-family:var(--d);font-weight:400;margin:0;line-height:1}
-#site img,#site video{display:block;width:100%}
-.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100svh - 50px)}.ph{margin:0;display:grid;gap:5px;grid-template:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr)/repeat(2,minmax(0,1fr));background:var(--blk)}#site .ph img{height:100%;min-height:0;object-fit:cover}.ph img:first-child{grid-column:1/3;object-position:60% 45%}.ph img:nth-child(2){object-position:60% 40%}.ph img:nth-child(3){object-position:50% 38%}.one>.ph{height:100%;max-height:max(100svh,820px)}
-.one>div{display:grid;align-content:center;padding:clamp(24px,5vw,72px);color:var(--blk)}
-.one h1{font-size:clamp(46px,7vw,104px);margin-bottom:22px!important}
-.pk{background:var(--blk);color:var(--tx);padding:clamp(22px,3vw,40px)}
-.pk fieldset{border:0;margin:0 0 22px;padding:0}.pk legend{padding:0;margin-bottom:10px;font-size:20px;font-weight:600}
-.op{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.op.three{grid-template-columns:repeat(3,minmax(0,1fr))}.op label{position:relative;cursor:pointer;touch-action:manipulation}.op input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.op span{display:grid;place-content:center;text-align:center;height:100%;min-height:60px;padding:8px 6px;border:2px solid var(--g);font-weight:600;font-size:18px;line-height:1.2;transition:background .15s,color .15s}.op i{font-style:normal;font-weight:500;font-size:14px;margin-top:2px}
-.op input:checked+span{background:var(--hi);border-color:var(--hi);color:var(--blk)}.op input:focus-visible+span{outline:3px solid var(--tx);outline-offset:3px}
-#pr{display:block;font:400 clamp(30px,3.3vw,48px)/1.05 var(--d);color:var(--hi)}#pr.fl{animation:pf .35s}@keyframes pf{from{transform:rotateX(-80deg);opacity:.2}}
-.pk .sp{margin:8px 0 18px;font-size:18px}.pk .btn+.btn{margin-top:8px}.pk .btn{display:flex;align-items:center;justify-content:center;min-height:56px;font-size:20px;text-decoration:none}
-@media(max-width:800px){.one{grid-template-columns:minmax(0,1fr)}.one>.ph{height:112vw}.op.three{gap:6px}.op.three span{padding:8px 2px;font-size:16.5px}.op.three i{font-size:13px}.one h1{margin-bottom:14px!important}}
 @media(max-width:600px){.tk{flex-direction:column}.tm{padding:18px 20px 12px}.ts{width:100%;min-height:64px;border-left:0;border-top:3px dashed var(--g);font-size:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -75,7 +61,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 <script>
 (function(){
 'use strict';
-/* The code names a locked file in a/ and opens it. The rates themselves are never readable here. */
+/* Styling and choices live inside the locked file, so a saved old copy of this page can't mismatch it.
+   The code names a locked file in a/ and opens it. The rates themselves are never readable here. */
 var $=function(i){return document.getElementById(i)},ci=$('ci'),tk=$('tk'),msg=$('msg'),busy=false;
 function say(t,c){msg.textContent=t;msg.className=c||''}
 async function open(code){var te=new TextEncoder(),k=await crypto.subtle.importKey('raw',te.encode(code),'PBKDF2',false,['deriveBits']);
@@ -92,13 +79,7 @@ tk.addEventListener('submit',async function(e){e.preventDefault();if(busy)return
 if(!c){say('Type the code Max gave you.','er');ci.focus();return}
 busy=true;ci.readOnly=true;say('Checking…');tk.classList.add('chk');var h=null,er=false;try{h=await open(c)}catch(x){er=true}tk.classList.remove('chk');
 if(!h){say(er?'The rates didn’t load. Check your connection and try again.':'That code didn’t work. Check it and try again.','er');tk.classList.add('bad');setTimeout(function(){tk.classList.remove('bad')},600);busy=false;ci.readOnly=false;ci.select();return}
-ci.blur();$('site').innerHTML=h;$('gate').remove();$('site').hidden=false;scrollTo(0,0);pick()});
-/* Choices update the price and write the text message. */
-function pick(){var f=$('pick'),pr=$('pr'),tx=$('tx');if(!f)return;function up(){var b=f.querySelector('[name=b]:checked'),w=[].map.call(f.querySelectorAll('[name=w]:checked'),function(i){return i.value});
-if(pr.textContent!==b.dataset.p){pr.textContent=b.dataset.p;pr.classList.remove('fl');void pr.offsetWidth;pr.classList.add('fl')}
-var l=w.length>1?w.slice(0,-1).join(', ')+' and '+w[w.length-1]:w[0];
-tx.href='sms:+15854810902?&body='+encodeURIComponent('Hey Max, I want to book '+b.value+(l?' with '+l:'')+'. Date:  Venue: ')}
-f.addEventListener('change',up);f.addEventListener('submit',function(e){e.preventDefault()});up()}
+ci.blur();$('site').innerHTML=h;$('gate').remove();$('site').hidden=false;scrollTo(0,0)});
 })();
 </script>
 </body>
